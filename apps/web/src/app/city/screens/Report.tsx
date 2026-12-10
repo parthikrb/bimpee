@@ -45,7 +45,7 @@ export function CityReportScreen() {
           {stats.map(([k, v, c]) => (
             <div key={k} className="flex flex-col items-center rounded-lg border border-[#1d160c]/15 bg-white/40 p-2 text-center">
               <dt className="font-mono text-[9px] uppercase tracking-wider text-[#1d160c]/60">{k}</dt>
-              <dd className="gazette-serif text-2xl font-black tabular-nums" style={c ? { color: c } : undefined}>
+              <dd className="gazette-serif text-2xl font-black lining-nums tabular-nums" style={c ? { color: c } : undefined}>
                 {v}
               </dd>
             </div>

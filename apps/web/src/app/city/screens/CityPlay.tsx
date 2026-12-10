@@ -155,7 +155,7 @@ export function CityPlay() {
           </div>
           <AnimatePresence>
             {debugOpen && (
-              <div key="fate" className="absolute bottom-2 left-2 top-2 z-30 flex">
+              <div key="fate" className="absolute bottom-2 left-2 top-2 z-30 flex items-start">
                 <FateDebug />
               </div>
             )}
