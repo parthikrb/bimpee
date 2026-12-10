@@ -7,7 +7,7 @@ import { settingsStore } from "../../store/settings";
 import { cityToTitle } from "../flow";
 import { loadCreateCity } from "../loader";
 import { CitySession } from "../session";
-import { cityPlayStore, useCity, useCityPlay } from "../store";
+import { cityPlayStore, togglePanel, useCity, useCityPlay } from "../store";
 import { speedForKey, toolForKey, toolItems, type Speed } from "../toolbar";
 import { CityPauseMenu } from "../ui/CityPauseMenu";
 import { CouncilPanel } from "../ui/CouncilPanel";
@@ -17,8 +17,11 @@ import { GoalsPanel, Inspector, Toasts } from "../ui/Panels";
 import { Toolbar } from "../ui/Toolbar";
 import { TopBar } from "../ui/TopBar";
 
-const isTyping = (t: EventTarget | null) =>
-  t instanceof HTMLElement && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable);
+const TEXT_INPUTS = new Set(["text", "search", "email", "number", "password", "url", "tel", ""]);
+/** Text entry only: a focused slider or button must not swallow Esc/shortcuts. */
+export const isTyping = (t: EventTarget | null) =>
+  t instanceof HTMLElement &&
+  ((t instanceof HTMLInputElement && TEXT_INPUTS.has(t.type)) || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable);
 
 /** Destroying the game waits for the quit-save at most this long. */
 const QUIT_SAVE_GRACE_MS = 7000;
@@ -164,13 +167,13 @@ export function CityPlay() {
               <QuickToggle
                 label="Gazette"
                 active={panels.gazette}
-                onClick={() => cityPlayStore.setState((s) => ({ panels: { ...s.panels, gazette: !s.panels.gazette } }))}
+                onClick={() => togglePanel("gazette")}
                 icon={<Newspaper className="size-4" />}
               />
               <QuickToggle
                 label="Council"
                 active={panels.council}
-                onClick={() => cityPlayStore.setState((s) => ({ panels: { ...s.panels, council: !s.panels.council } }))}
+                onClick={() => togglePanel("council")}
                 icon={<Gavel className="size-4" />}
               />
             </div>

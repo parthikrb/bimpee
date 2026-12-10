@@ -115,9 +115,7 @@ function Stat({ label, title, children }: { label: string; title?: string; child
   return (
     <div className="flex shrink-0 flex-col px-1.5 leading-tight" title={title}>
       <span className="city-label !text-[9px]">{label}</span>
-      <span className="text-sm font-semibold" aria-label={label}>
-        {children}
-      </span>
+      <span className="text-sm font-semibold">{children}</span>
     </div>
   );
 }

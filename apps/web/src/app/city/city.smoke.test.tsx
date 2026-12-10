@@ -254,6 +254,13 @@ describe("city flow (offline)", () => {
     const slots = JSON.parse(localStorage.getItem(`bimpee.city.save.${cityId}`)!) as { state: string; day: number }[];
     expect(slots[0]).toMatchObject({ state: `SAVE:${cityId}:0`, day: 3 });
 
+    // Esc from a focused slider still closes the menu (sliders are not text entry); reopen it.
+    await key("Escape", container.querySelector<HTMLInputElement>('input[type="range"]')!);
+    await waitFor(() => !text().includes("Paused"));
+    expect(c.received.some((r) => r.k === "resume")).toBe(true);
+    await key("Escape");
+    await waitFor(() => text().includes("Paused"));
+
     // Save & quit -> Mayor's report with a local summary; the game is torn down.
     await act(async () => {
       c.handle.out.emit("event", { kind: "disaster_end", disaster: "tornado" });
@@ -268,16 +275,22 @@ describe("city flow (offline)", () => {
     expect(text()).toContain(report.summary!);
     expect(report.highlights.some((h) => h.includes("Twister"))).toBe(true);
 
-    // Continue -> the same city resumes from its save.
+    // Continue -> the same city resumes from its save; remembered landmark models are re-sent once it is ready.
+    const key2 = `bimpee.city.save.${cityId}`;
+    const stored = JSON.parse(localStorage.getItem(key2)!) as { landmarks?: Record<string, string> }[];
+    stored[0]!.landmarks = { [spec.landmarks[0]!.id]: "/api/city/models/abc.glb" };
+    localStorage.setItem(key2, JSON.stringify(stored));
     await act(async () => button("Continue")!.click());
     await waitFor(() => cities.length === 2);
     expect(cities[1]!.opts).toMatchObject({ cityId, save: `SAVE:${cityId}:0` });
+    expect(cities[1]!.received.some((r) => r.k === "landmark_model")).toBe(false);
 
     // Browser back to the hub tears the city down (autosaving on the way out).
     await act(async () => {
       cities[1]!.handle.out.emit("ready");
       cities[1]!.handle.out.emit("hud", hud({ day: 5 }));
     });
+    expect(cities[1]!.received.find((r) => r.k === "landmark_model")?.p).toEqual({ id: spec.landmarks[0]!.id, url: "/api/city/models/abc.glb" });
     await act(async () => {
       history.replaceState(null, "", "#/");
       window.dispatchEvent(new HashChangeEvent("hashchange"));

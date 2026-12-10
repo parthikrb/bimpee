@@ -1,7 +1,7 @@
 import { ChevronDown, ChevronUp, Newspaper } from "lucide-react";
 import type { CitySpec } from "@bimpee/shared/city";
 import type { GazetteItem } from "../gazette";
-import { cityPlayStore, useCityPlay } from "../store";
+import { togglePanel, useCityPlay } from "../store";
 import { useTypewriter } from "./useTypewriter";
 
 const SOURCE_LABEL: Record<GazetteItem["source"], string> = { claude: "Claude", local: "wire", fate: "Fate" };
@@ -10,7 +10,7 @@ const SOURCE_LABEL: Record<GazetteItem["source"], string> = { claude: "Claude", 
 export function GazettePanel({ spec }: { spec: CitySpec }) {
   const open = useCityPlay((s) => s.panels.gazette);
   const items = useCityPlay((s) => s.gazette);
-  const toggle = () => cityPlayStore.setState((s) => ({ panels: { ...s.panels, gazette: !s.panels.gazette } }));
+  const toggle = () => togglePanel("gazette");
   return (
     <section className={`pointer-events-auto flex min-h-0 flex-col overflow-hidden rounded-[14px] border border-black/20 shadow-2xl gazette-paper ${open ? "w-[min(92vw,300px)]" : "w-auto max-w-[60vw]"}`} aria-label={spec.gazette.name}>
       <header className="flex items-center gap-2 border-b-2 border-double border-[#1d160c]/50 px-3 py-1.5">

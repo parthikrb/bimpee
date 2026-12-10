@@ -245,6 +245,17 @@ export function useCityPlay<T>(selector: (s: CityPlayState) => T): T {
   return useStore(cityPlayStore, selector);
 }
 
+export type PanelName = keyof CityPlayState["panels"];
+
+/** Toggles a dock panel. On narrow screens opening one collapses the others so the map stays visible. */
+export function togglePanel(name: PanelName) {
+  cityPlayStore.setState((s) => {
+    const opening = !s.panels[name];
+    if (opening && !wide()) return { panels: { council: false, gazette: false, goals: false, [name]: true } };
+    return { panels: { ...s.panels, [name]: opening } };
+  });
+}
+
 let toastSeq = 1;
 export function pushToast(t: Omit<Toast, "id">, ttlMs = 5000) {
   const id = toastSeq++;

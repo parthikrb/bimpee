@@ -119,8 +119,6 @@ export class CitySession {
         if (s.play?.sessionId === play.sessionId) this.sendLandmarkModels();
       }),
     );
-    // A load: models remembered in the save go straight back to the game.
-    this.sendLandmarkModels();
     void this.syncServerCouncilMemory();
   }
 
@@ -428,8 +426,9 @@ export class CitySession {
     if (this.highlights.length > 40) this.highlights.shift();
   }
 
+  /** Ready landmark models (remembered in a save, or generated meanwhile) -> the game, once it is ready. */
   private sendLandmarkModels() {
-    if (this.disposed) return;
+    if (this.disposed || !cityPlayStore.getState().ready || cityPlayStore.getState().sessionId !== this.play.sessionId) return;
     const fromStore = cityStore.getState().landmarkModels;
     const urls: Record<string, string> = { ...this.play.landmarks };
     for (const [id, s] of Object.entries(fromStore)) if (s.status === "ready" && s.url) urls[id] = s.url;

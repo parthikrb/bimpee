@@ -28,6 +28,8 @@ let models: LandmarkModels | null = null;
 let loadAbort: AbortController | null = null;
 
 function cancelPending() {
+  models?.dispose();
+  models = null;
   foundingAbort?.abort();
   foundingAbort = null;
   loadAbort?.abort();
@@ -141,8 +143,6 @@ export function continueCity(): LoadResult {
 
 export function cityToTitle() {
   cancelPending();
-  models?.dispose();
-  models = null;
   cityAudio.stop();
   cityStore.getState().toTitle();
 }

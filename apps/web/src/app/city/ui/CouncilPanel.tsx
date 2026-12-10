@@ -4,7 +4,7 @@ import type { CitySpec, CouncilMember } from "@bimpee/shared/city";
 import type { Motion } from "../../../city/sim/protocol";
 import { firstName, ROLE_LABEL, type ChatMessage } from "../council";
 import type { CitySession } from "../session";
-import { cityPlayStore, useCityPlay } from "../store";
+import { cityPlayStore, togglePanel, useCityPlay } from "../store";
 import { Avatar } from "./Avatar";
 import { useTypewriter } from "./useTypewriter";
 
@@ -17,7 +17,7 @@ export function CouncilPanel({ session, spec }: { session: CitySession | null; s
   const chatMember = useCityPlay((s) => s.chatMember);
   const motions = useCityPlay((s) => s.hud?.motions ?? NO_MOTIONS);
   const member = spec.council.find((m) => m.id === chatMember) ?? null;
-  const toggle = () => cityPlayStore.setState((s) => ({ panels: { ...s.panels, council: !s.panels.council } }));
+  const toggle = () => togglePanel("council");
 
   return (
     <aside className={`city-glass pointer-events-auto flex max-h-full min-h-0 flex-col overflow-hidden ${open ? "w-[min(92vw,340px)]" : "w-auto"}`} aria-label="City council">
