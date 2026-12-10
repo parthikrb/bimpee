@@ -125,7 +125,6 @@ export class CameraRig {
     const near = clamp(c.dist * 0.02, 0.1, 2);
     if (Math.abs(this.camera.near - near) > 0.05) {
       this.camera.near = near;
-      this.camera.far = Math.max(600, c.dist * 12);
       this.camera.updateProjectionMatrix();
     }
   }

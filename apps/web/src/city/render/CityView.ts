@@ -34,7 +34,7 @@ import { CityAssets } from "./pools";
 import { registerProps } from "./props";
 import { recipeFor } from "./recipes";
 import { RoadLayer } from "./roadLayer";
-import { buildTerrainGeometry, createTerrainMaterial, terrainLook, type TerrainUniforms } from "./terrain";
+import { createTerrainMaterial, TerrainMesh, terrainLook, type TerrainUniforms } from "./terrain";
 import { ghostY, ToolController } from "./tools";
 import type { GridView } from "./validity";
 import { Water } from "./water";
@@ -61,6 +61,8 @@ const ndc = new THREE.Vector2();
 const tmpBox = new THREE.Box3();
 const hit = { fx: 0, fy: 0, wy: 0 };
 const WHITE = new THREE.Color(1, 1, 1);
+const tmpFocus = new THREE.Vector3();
+const tmpGrey = new THREE.Color();
 
 /**
  * The Bimpee City 3D view: owns the renderer, scene, camera rig, every
@@ -110,11 +112,14 @@ export class CityView {
   private field: HeightField | null = null;
   private terrainMsg: TerrainMsg | null = null;
   private tiles: TilesMsg | null = null;
-  private terrainMesh: THREE.Mesh | null = null;
+  private terrainMesh: TerrainMesh | null = null;
+  private readonly changedTiles = new Set<number>();
+  private forestAlive: Uint8Array | null = null;
   private terrainUniforms: TerrainUniforms;
   private readonly terrainMat: THREE.MeshStandardMaterial;
   private drapeTex: THREE.DataTexture | null = null;
   private terrainDirty = false;
+  private skirtsDirty = false;
   private tilesDirty = false;
   private grid: GridView | null = null;
   private funds = 0;
@@ -153,6 +158,7 @@ export class CityView {
     const q = this.governor.current;
     this.rh = this.bag.track(createRenderer({ parent, dprCap: q.dprCap, shadows: q.shadows, toneMapping: false }));
     const r = this.rh.renderer;
+    r.info.autoReset = false;
     this.skyDay = new THREE.Color(spec.palette.skyDay);
     this.skyNight = new THREE.Color(spec.palette.skyNight);
     this.groundCol = new THREE.Color(spec.palette.ground);
@@ -201,7 +207,7 @@ export class CityView {
     this.scene.add(this.particles.group);
     this.bag.track(this.particles);
     const k = spec.climate.kind;
-    const baseSnow = k === "arctic" ? 0.8 : spec.climate.season === "winter" && k === "temperate" ? 0.45 : 0;
+    const baseSnow = k === "arctic" ? 0.5 : spec.climate.season === "winter" && k === "temperate" ? 0.45 : 0;
     this.weather = this.bag.track(new WeatherFx(baseSnow, (x, z) => this.thunder(x, z)));
     this.scene.add(this.weather.group);
     this.scene.add(this.landmarkGroup, this.ghostGroup);
@@ -324,7 +330,7 @@ export class CityView {
   }
 
   /** flatten building pads: every footprint tile gets the footprint's mean height */
-  private computeFlat(msg: TilesMsg): boolean {
+  private computeFlat(msg: TilesMsg): number[] {
     const f = this.field!;
     const next = new Float32Array(f.size * f.size).fill(NaN);
     for (const b of msg.buildings) {
@@ -336,22 +342,25 @@ export class CityView {
           if (x < f.size && y < f.size) next[y * f.size + x] = pad;
         }
     }
-    let changed = false;
+    const changed: number[] = [];
     for (let i = 0; i < next.length; i++) {
       const a = next[i]!;
       const b = f.flat[i]!;
-      if (a !== b && !(a !== a && b !== b)) {
-        changed = true;
-        break;
-      }
+      if (a !== b && !(a !== a && b !== b)) changed.push(i);
     }
-    if (changed) f.flat.set(next);
+    if (changed.length) f.flat.set(next);
     return changed;
   }
 
   private applyTiles(msg: TilesMsg, force = false) {
     const f = this.field!;
-    if (this.computeFlat(msg)) this.terrainDirty = true;
+    const changed = this.computeFlat(msg);
+    for (const t of changed) this.changedTiles.add(t);
+    const alive = new Uint8Array(msg.kind.length);
+    for (let i = 0; i < alive.length; i++) alive[i] = msg.kind[i] === TileKind.Forest ? 1 : 0;
+    if (this.forestAlive) for (let i = 0; i < alive.length; i++) if (alive[i] !== this.forestAlive[i]) this.changedTiles.add(i);
+    this.forestAlive = alive;
+    if (changed.length) this.skirtsDirty = true;
     // grid view for tools
     const s = f.size;
     const tw = new Uint8Array(s * s);
@@ -724,19 +733,11 @@ export class CityView {
   private rebuildTerrain() {
     const f = this.field;
     if (!f || !this.terrainMsg) return;
-    const alive = this.tiles ? new Uint8Array(this.tiles.kind.map((k) => (k === TileKind.Forest ? 1 : 0))) : null;
-    const geo = buildTerrainGeometry({ field: f, look: terrainLook(this.spec), forest: this.terrainMsg.forest, forestAlive: alive });
-    if (this.terrainMesh) {
-      this.terrainMesh.geometry.dispose();
-      this.terrainMesh.geometry = geo;
-    } else {
-      this.terrainMesh = new THREE.Mesh(geo, this.terrainMat);
-      this.terrainMesh.receiveShadow = true;
-      this.terrainMesh.castShadow = true;
-      this.terrainMesh.name = "terrain";
-      this.scene.add(this.terrainMesh);
-      this.bag.add(() => this.terrainMesh?.geometry.dispose());
-    }
+    this.terrainMesh?.dispose();
+    this.terrainMesh = new TerrainMesh({ field: f, look: terrainLook(this.spec), forest: this.terrainMsg.forest, forestAlive: this.forestAlive }, this.terrainMat);
+    this.scene.add(this.terrainMesh.group);
+    this.changedTiles.clear();
+    this.skirtsDirty = false;
   }
 
   private writeTileTex() {
@@ -771,11 +772,16 @@ export class CityView {
   };
 
   private tick(dt: number, now: number) {
+    this.rh.renderer.info.reset();
     this.time += dt;
     this.world.uTime.value = this.time;
     if (this.terrainDirty && this.field) {
       this.terrainDirty = false;
       this.rebuildTerrain();
+    } else if (this.terrainMesh && (this.changedTiles.size || this.skirtsDirty)) {
+      this.terrainMesh.update([...this.changedTiles], this.forestAlive, this.skirtsDirty);
+      this.changedTiles.clear();
+      this.skirtsDirty = false;
     }
     if (this.tilesDirty) {
       this.tilesDirty = false;
@@ -788,9 +794,10 @@ export class CityView {
     this.hour = damp(this.hour, this.targetHour, 3, dt);
     const dl = computeDaylight(this.hour, this.skyDay, this.skyNight, this.groundCol, this.daylight);
     const w = this.weather;
-    w.update(dt, this.time, this.rig.camera.position.clone().lerp(v3.set(this.rig.cur.tx, this.rig.cur.ty, this.rig.cur.tz), 0.7), (f?.size ?? 64) * TILE);
+    w.update(dt, this.time, tmpFocus.copy(this.rig.camera.position).lerp(v3.set(this.rig.cur.tx, this.rig.cur.ty, this.rig.cur.tz), 0.7), (f?.size ?? 64) * TILE);
     const overcast = Math.max(w.cur.rain * 0.7, w.cur.storm * 0.9, w.cur.snow * 0.45, w.cur.fog * 0.5);
-    const blackout = this.frame?.disasters.some((d) => d.kind === "blackout") ? 1 : 0;
+    let blackout = 0;
+    if (this.frame) for (const d of this.frame.disasters) if (d.kind === "blackout") blackout = 1;
     this.world.uBlackout.value = damp(this.world.uBlackout.value, blackout, 3, dt);
     this.world.uNight.value = clamp01(dl.night * 1.15 + overcast * 0.25);
     this.world.uSnow.value = w.cover;
@@ -808,7 +815,7 @@ export class CityView {
     sun.fit(v3.set(c.tx, c.ty, c.tz), Math.min(140, 12 + c.dist * 0.9));
     // sky
     const su = this.sky.uniforms;
-    const grey = new THREE.Color(0x8a939c).multiplyScalar(1 - dl.night * 0.8);
+    const grey = tmpGrey.set(0x8a939c).multiplyScalar(1 - dl.night * 0.8);
     su.uZenith.value.copy(dl.zenith).lerp(grey, overcast * 0.8);
     su.uHorizon.value.copy(dl.horizon).lerp(grey, overcast * 0.7);
     su.uGround.value.copy(dl.horizon).multiplyScalar(0.7);
@@ -842,6 +849,12 @@ export class CityView {
     const fogK = 1 - w.cur.fog * 0.8 - w.cur.rain * 0.25 - w.cur.snow * 0.3;
     fog.near = c.dist * (0.9 + 1.4 * fogK);
     fog.far = c.dist * (2.6 + 4 * fogK) + 40 * fogK;
+    // nothing past the fog is visible: pull the far plane in so sector pools beyond it are culled
+    const far = Math.max(120, fog.far + 30);
+    if (Math.abs(this.camera.far - far) > 5) {
+      this.camera.far = far;
+      this.camera.updateProjectionMatrix();
+    }
     // water
     if (this.water) {
       const u = this.water.uniforms;
@@ -993,6 +1006,7 @@ export class CityView {
     this.disasters?.dispose();
     this.water?.dispose();
     this.drapeTex?.dispose();
+    this.terrainMesh?.dispose();
     this.scene.environment = null;
     this.bag.dispose();
     this.scene.clear();

@@ -48,6 +48,11 @@ const col = new THREE.Color();
 const WHITE = new THREE.Color(1, 1, 1);
 const fixedTint = new Map<string, THREE.Color>();
 
+export const sectorKey = (x: number, y: number, size: number) => {
+  const h = Math.ceil(size / 2);
+  return `s${Math.floor(x / h)}${Math.floor(y / h)}`;
+};
+
 /** facing yaw: model front is +z; rot 0 north(-z) 1 east(+x) 2 south(+z) 3 west(-x) */
 export const yawForRot = (rot: number) => ((2 - (rot & 3)) * Math.PI) / 2;
 
@@ -146,7 +151,8 @@ export class BuildingLayer {
     const e: BuildingEntry = { info: b, recipe, insts: [], root: new THREE.Matrix4(), cx: 0, cy: 0, cz: 0, yaw: yawForRot(b.rot), tint, pop: animate ? 0 : 1, sink: 0, key: keyOf(b) };
     for (const piece of recipe.pieces) {
       if (!this.assets.has(piece.model)) continue;
-      const pool = this.assets.pool(piece.model);
+      // 2x2 map sectors so frustum culling (camera and shadow) can skip far instances
+      const pool = this.assets.pool(piece.model, { key: sectorKey(b.x, b.y, this.field.size) });
       const encoded = !!this.assets.manifest.models[piece.model];
       const h = pool.add(m4.identity());
       const inst = { piece, pool, h, encoded };

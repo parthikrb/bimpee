@@ -145,10 +145,9 @@ export class WeatherFx {
     c.cloud = damp(c.cloud, t.cloud, 0.3, dt);
     this.cover = damp(this.cover, Math.max(this.baseSnow, t.snow), t.snow > 0.5 ? 0.06 : 0.03, dt);
     this.wet = damp(this.wet, t.rain, t.rain > 0.5 ? 0.25 : 0.05, dt);
-    for (const [p, amt] of [
-      [this.rain, c.rain],
-      [this.snow, c.snow],
-    ] as const) {
+    for (let k = 0; k < 2; k++) {
+      const p = k ? this.snow : this.rain;
+      const amt = k ? c.snow : c.rain;
       const u = (p.material as THREE.ShaderMaterial).uniforms;
       u.uTime!.value = time;
       (u.uOrigin!.value as THREE.Vector3).set(focus.x, Math.max(0, focus.y - 4), focus.z);

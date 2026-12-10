@@ -28,8 +28,8 @@ const req = createRequire(path.join(web, "package.json"));
 const load = (id) => import(pathToFileURL(req.resolve(id)).href);
 const { NodeIO, Logger } = await load("@gltf-transform/core");
 const { ALL_EXTENSIONS } = await load("@gltf-transform/extensions");
-const { dedup, prune, weld, meshopt, getBounds, unpartition } = await load("@gltf-transform/functions");
-const { MeshoptEncoder } = await load("meshoptimizer");
+const { dedup, prune, weld, meshopt, getBounds, unpartition, simplify } = await load("@gltf-transform/functions");
+const { MeshoptEncoder, MeshoptSimplifier } = await load("meshoptimizer");
 
 const argSrc = process.argv.indexOf("--src");
 const SRC = argSrc > 0 ? process.argv[argSrc + 1] : process.env.KAYKIT_DIR ?? "/tmp/claude-0/s/636140456086/scratchpad/assets";
@@ -189,9 +189,11 @@ function worldMatrix(node) {
 
 async function main() {
   await MeshoptEncoder.ready;
+  await MeshoptSimplifier.ready;
   const io = new NodeIO().setLogger(new Logger(Logger.Verbosity.WARN)).registerExtensions(ALL_EXTENSIONS).registerDependencies({ "meshopt.encoder": MeshoptEncoder });
-  fs.rmSync(OUT, { recursive: true, force: true });
   fs.mkdirSync(OUT, { recursive: true });
+  for (const d of fs.readdirSync(OUT, { withFileTypes: true }))
+    if (d.isDirectory()) for (const f of fs.readdirSync(path.join(OUT, d.name))) if (f.endsWith(".glb")) fs.unlinkSync(path.join(OUT, d.name, f));
 
   const manifest = { version: 1, tile: 2, packs: {}, models: {} };
   for (const [name, p] of Object.entries(PACKS)) {
@@ -203,7 +205,7 @@ async function main() {
   }
 
   let total = 0;
-  const write = async (doc, pack, id, entry) => {
+  const write = async (doc, pack, id, entry, lodRatio = 0) => {
     // strip textures: the pack atlas is shared at runtime
     for (const mat of doc.getRoot().listMaterials()) {
       mat.setBaseColorTexture(null);
@@ -212,6 +214,18 @@ async function main() {
     for (const tex of doc.getRoot().listTextures()) tex.dispose();
     const scene = doc.getRoot().getDefaultScene() ?? doc.getRoot().listScenes()[0];
     const b = getBounds(scene);
+    let lod = null;
+    if (lodRatio > 0) {
+      // distance LOD: same node structure, simplified meshes
+      const ldoc = await io.readBinary(await io.writeBinary(doc));
+      await ldoc.transform(weld(), simplify({ simplifier: MeshoptSimplifier, ratio: lodRatio, error: 0.02, lockBorder: false }), dedup(), prune({ keepAttributes: true }), unpartition(), meshopt({ encoder: MeshoptEncoder, level: "medium" }));
+      const lbytes = await io.writeBinary(ldoc);
+      fs.writeFileSync(path.join(OUT, pack, `${id}_lod.glb`), lbytes);
+      total += lbytes.byteLength;
+      let ltris = 0;
+      for (const m of ldoc.getRoot().listMeshes()) for (const pr of m.listPrimitives()) ltris += (pr.getIndices()?.getCount() ?? 0) / 3;
+      lod = { url: `${URL_BASE}/${pack}/${id}_lod.glb`, tris: ltris, bytes: lbytes.byteLength };
+    }
     await doc.transform(dedup(), prune({ keepAttributes: true }), weld(), unpartition(), meshopt({ encoder: MeshoptEncoder, level: "medium" }));
     const bytes = await io.writeBinary(doc);
     const file = path.join(OUT, pack, `${id}.glb`);
@@ -226,6 +240,7 @@ async function main() {
       bounds: { min: r3(b.min), max: r3(b.max) },
       tris,
       bytes: bytes.byteLength,
+      ...(lod ? { lod } : {}),
     };
   };
 
@@ -255,7 +270,7 @@ async function main() {
     }
     const doc = await io.read(src);
     if (def.split) for (const n of doc.getRoot().listNodes()) if (def.split[n.getName()]) n.dispose();
-    await write(doc, def.pack, id, { ...entry, ...(def.split ? { parts } : {}) });
+    await write(doc, def.pack, id, { ...entry, ...(def.split ? { parts } : {}) }, def.lod ?? 0);
   }
 
   for (const name of Object.keys(PACKS)) total += fs.statSync(path.join(OUT, name, "atlas.png")).size;

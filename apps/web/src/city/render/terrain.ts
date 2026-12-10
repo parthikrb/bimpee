@@ -105,149 +105,239 @@ export interface TerrainBuildInput {
   forestAlive: Uint8Array | null;
 }
 
-/** Build the terrain BufferGeometry (positions, normals, colours). */
-export function buildTerrainGeometry(inp: TerrainBuildInput): THREE.BufferGeometry {
-  const { field, look } = inp;
-  const s = field.size;
-  const pos: number[] = [];
-  const nor: number[] = [];
-  const col: number[] = [];
-  const idx: number[] = [];
-  let hiRange = 0;
-  for (let i = 0; i < field.heights.length; i++) hiRange = Math.max(hiRange, field.heights[i]! - field.waterLevel);
-  const e = 0.05;
-  const push = (x: number, y: number, z: number, nx: number, ny: number, nz: number, c: THREE.Color) => {
-    pos.push(x, y, z);
-    nor.push(nx, ny, nz);
-    col.push(c.r, c.g, c.b);
-    return pos.length / 3 - 1;
-  };
-  const c = new THREE.Color();
-  // per-tile patches
-  for (let ty = 0; ty < s; ty++) {
-    for (let tx = 0; tx < s; tx++) {
-      const ti = ty * s + tx;
-      const flat = field.flat[ti]!;
-      const isFlat = flat === flat;
-      const slope = field.tileSlope(tx, ty);
-      const forestAmt = inp.forestAlive ? (inp.forestAlive[ti] ? inp.forest[ti]! / 255 : 0) : 0;
-      const base = pos.length / 3;
-      for (let j = 0; j < 3; j++) {
-        for (let i = 0; i < 3; i++) {
-          const fx = tx + SAMPLES[i]!;
-          const fy = ty + SAMPLES[j]!;
-          const h = isFlat ? flat : field.naturalAt(fx, fy);
-          let nx = 0;
-          let nz = 0;
-          let ny = 1;
-          if (!isFlat) {
-            const dhx = ((field.naturalAt(fx + e, fy) - field.naturalAt(fx - e, fy)) * HS) / (2 * e * TILE);
-            const dhz = ((field.naturalAt(fx, fy + e) - field.naturalAt(fx, fy - e)) * HS) / (2 * e * TILE);
-            const l = Math.hypot(dhx, 1, dhz);
-            nx = -dhx / l;
-            ny = 1 / l;
-            nz = -dhz / l;
-          }
-          groundColor(c, look, field, fx, fy, h, isFlat ? 0 : slope, forestAmt, hiRange);
-          if (isFlat) c.multiplyScalar(0.92);
-          push(fx * TILE, h * HS, fy * TILE, nx, ny, nz, c);
-        }
-      }
+/**
+ * Terrain as two meshes sharing one material: a fixed-layout patch mesh
+ * (9 vertices per tile, updated in place for changed tiles) and a small
+ * rebuilt mesh of cliff skirts (only where a flattened pad meets other
+ * ground) plus the diorama walls.
+ */
+export class TerrainMesh {
+  readonly group = new THREE.Group();
+  private readonly patchGeo: THREE.BufferGeometry;
+  private readonly pos: Float32Array;
+  private readonly nor: Float32Array;
+  private readonly col: Float32Array;
+  private skirtGeo: THREE.BufferGeometry;
+  private readonly patches: THREE.Mesh;
+  private readonly skirts: THREE.Mesh;
+  private readonly hiRange: number;
+
+  constructor(
+    private inp: TerrainBuildInput,
+    material: THREE.Material,
+  ) {
+    const s = inp.field.size;
+    const n = s * s * 9;
+    this.pos = new Float32Array(n * 3);
+    this.nor = new Float32Array(n * 3);
+    this.col = new Float32Array(n * 3);
+    let hi = 0;
+    for (let i = 0; i < inp.field.heights.length; i++) hi = Math.max(hi, inp.field.heights[i]! - inp.field.waterLevel);
+    this.hiRange = hi;
+    for (let t = 0; t < s * s; t++) this.writeTile(t);
+    const idx = new Uint32Array(s * s * 24);
+    let o = 0;
+    for (let t = 0; t < s * s; t++) {
+      const base = t * 9;
       for (let j = 0; j < 2; j++)
         for (let i = 0; i < 2; i++) {
           const a = base + j * 3 + i;
           const b = a + 1;
           const d = a + 3;
           const f = d + 1;
-          // alternate diagonals for a symmetric look
-          if ((i + j) % 2 === 0) idx.push(a, d, b, b, d, f);
-          else idx.push(a, d, f, a, f, b);
+          if ((i + j) % 2 === 0) idx.set([a, d, b, b, d, f], o);
+          else idx.set([a, d, f, a, f, b], o);
+          o += 6;
         }
     }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(this.pos, 3));
+    g.setAttribute("normal", new THREE.BufferAttribute(this.nor, 3));
+    g.setAttribute("color", new THREE.BufferAttribute(this.col, 3));
+    g.setIndex(new THREE.BufferAttribute(idx, 1));
+    g.computeBoundingSphere();
+    this.patchGeo = g;
+    this.skirtGeo = this.buildSkirts();
+    this.patches = new THREE.Mesh(this.patchGeo, material);
+    this.skirts = new THREE.Mesh(this.skirtGeo, material);
+    for (const m of [this.patches, this.skirts]) {
+      m.receiveShadow = true;
+      m.castShadow = true;
+      this.group.add(m);
+    }
+    this.group.name = "terrain";
   }
-  // cliff skirts between neighbouring tiles whose edge heights differ
-  const edgeH = (tx: number, ty: number, fx: number, fy: number) => {
-    const f = field.flat[ty * s + tx]!;
-    return f === f ? f : field.naturalAt(fx, fy);
-  };
-  const cliff = (h: number, top: number) => tmpC.copy(look.cliff).multiplyScalar(0.75 + 0.35 * clamp01((h - (top - 1)) / 1));
-  const skirt = (ax: number, ay: number, bx: number, by: number, horizontal: boolean) => {
-    // shared edge between tile A and B (B is +x or +y of A)
-    for (let k = 0; k < 2; k++) {
-      const p0 = k * 0.5;
-      const p1 = p0 + 0.5;
-      const fx0 = horizontal ? bx : ax + p0;
-      const fy0 = horizontal ? ay + p0 : by;
-      const fx1 = horizontal ? bx : ax + p1;
-      const fy1 = horizontal ? ay + p1 : by;
-      const a0 = edgeH(ax, ay, fx0, fy0);
-      const a1 = edgeH(ax, ay, fx1, fy1);
-      const b0 = edgeH(bx, by, fx0, fy0);
-      const b1 = edgeH(bx, by, fx1, fy1);
-      if (Math.abs(a0 - b0) < 1e-4 && Math.abs(a1 - b1) < 1e-4) continue;
-      const aHigh = a0 + a1 > b0 + b1;
-      // normal points from the high side toward the low side
-      const nx = horizontal ? (aHigh ? 1 : -1) : 0;
-      const nz = horizontal ? 0 : aHigh ? 1 : -1;
-      const top = Math.max(a0, a1, b0, b1);
-      const v0 = push(fx0 * TILE, a0 * HS, fy0 * TILE, nx, 0, nz, cliff(a0, top));
-      const v1 = push(fx1 * TILE, a1 * HS, fy1 * TILE, nx, 0, nz, cliff(a1, top));
-      const v2 = push(fx0 * TILE, b0 * HS, fy0 * TILE, nx, 0, nz, cliff(b0, top));
-      const v3 = push(fx1 * TILE, b1 * HS, fy1 * TILE, nx, 0, nz, cliff(b1, top));
-      idx.push(v0, v2, v1, v1, v2, v3, v0, v1, v2, v1, v3, v2); // double-sided
+
+  private writeTile(ti: number) {
+    const { field, look } = this.inp;
+    const s = field.size;
+    const tx = ti % s;
+    const ty = (ti / s) | 0;
+    const flat = field.flat[ti]!;
+    const isFlat = flat === flat;
+    const slope = field.tileSlope(tx, ty);
+    const forestAmt = this.inp.forestAlive ? (this.inp.forestAlive[ti] ? this.inp.forest[ti]! / 255 : 0) : 0;
+    const e = 0.05;
+    let v = ti * 9 * 3;
+    for (let j = 0; j < 3; j++)
+      for (let i = 0; i < 3; i++) {
+        const fx = tx + SAMPLES[i]!;
+        const fy = ty + SAMPLES[j]!;
+        const h = isFlat ? flat : field.naturalAt(fx, fy);
+        let nx = 0;
+        let nz = 0;
+        let ny = 1;
+        if (!isFlat) {
+          const dhx = ((field.naturalAt(fx + e, fy) - field.naturalAt(fx - e, fy)) * HS) / (2 * e * TILE);
+          const dhz = ((field.naturalAt(fx, fy + e) - field.naturalAt(fx, fy - e)) * HS) / (2 * e * TILE);
+          const l = Math.hypot(dhx, 1, dhz);
+          nx = -dhx / l;
+          ny = 1 / l;
+          nz = -dhz / l;
+        }
+        groundColor(tmpC2, look, field, fx, fy, h, isFlat ? 0 : slope, forestAmt, this.hiRange);
+        if (isFlat) tmpC2.multiplyScalar(0.92);
+        this.pos[v] = fx * TILE;
+        this.pos[v + 1] = h * HS;
+        this.pos[v + 2] = fy * TILE;
+        this.nor[v] = nx;
+        this.nor[v + 1] = ny;
+        this.nor[v + 2] = nz;
+        this.col[v] = tmpC2.r;
+        this.col[v + 1] = tmpC2.g;
+        this.col[v + 2] = tmpC2.b;
+        v += 3;
+      }
+  }
+
+  /** re-write the given tiles (pads changed, forest cleared) and rebuild skirts */
+  update(tiles: number[], forestAlive: Uint8Array | null, skirts: boolean) {
+    this.inp = { ...this.inp, forestAlive };
+    for (const t of tiles) this.writeTile(t);
+    if (tiles.length) {
+      const g = this.patchGeo;
+      g.attributes.position!.needsUpdate = true;
+      g.attributes.normal!.needsUpdate = true;
+      g.attributes.color!.needsUpdate = true;
     }
-  };
-  for (let ty = 0; ty < s; ty++)
-    for (let tx = 0; tx < s; tx++) {
-      if (tx + 1 < s) skirt(tx, ty, tx + 1, ty, true);
-      if (ty + 1 < s) skirt(tx, ty, tx, ty + 1, false);
-    }
-  // diorama walls around the map
-  let minH = Infinity;
-  for (let i = 0; i < field.heights.length; i++) minH = Math.min(minH, field.heights[i]!);
-  const bottom = (Math.min(minH, field.waterLevel) - 1.2) * HS - 0.6;
-  const waterY = field.waterY;
-  const soilTop = tmpC2.copy(look.cliff).multiplyScalar(0.9);
-  const soilBot = new THREE.Color(look.cliff).multiplyScalar(0.35);
-  const waterSide = new THREE.Color(look.deep).lerp(new THREE.Color("#9fd7ff"), 0.25);
-  const wall = (fx0: number, fy0: number, fx1: number, fy1: number, nx: number, nz: number, t0x: number, t0y: number, t1x: number, t1y: number) => {
-    const h0 = edgeH(t0x, t0y, fx0, fy0) * HS;
-    const h1 = edgeH(t1x, t1y, fx1, fy1) * HS;
-    const a = push(fx0 * TILE, h0, fy0 * TILE, nx, 0, nz, soilTop);
-    const b = push(fx1 * TILE, h1, fy1 * TILE, nx, 0, nz, soilTop);
-    const cc = push(fx0 * TILE, bottom, fy0 * TILE, nx, 0, nz, soilBot);
-    const d = push(fx1 * TILE, bottom, fy1 * TILE, nx, 0, nz, soilBot);
-    idx.push(a, cc, b, b, cc, d);
-    if (h0 < waterY || h1 < waterY) {
-      const w0 = push(fx0 * TILE, Math.max(h0, waterY), fy0 * TILE, nx, 0, nz, waterSide);
-      const w1 = push(fx1 * TILE, Math.max(h1, waterY), fy1 * TILE, nx, 0, nz, waterSide);
-      const g0 = push(fx0 * TILE, Math.min(h0, waterY), fy0 * TILE, nx, 0, nz, waterSide);
-      const g1 = push(fx1 * TILE, Math.min(h1, waterY), fy1 * TILE, nx, 0, nz, waterSide);
-      idx.push(w0, g0, w1, w1, g0, g1);
-    }
-  };
-  for (let t = 0; t < s; t++) {
-    for (let k = 0; k < 2; k++) {
-      const a = t + k * 0.5;
-      const b = a + 0.5;
-      // north edge (y = 0), normal -z; winding so the outside is front-facing
-      wall(b, 0, a, 0, 0, -1, t, 0, t, 0);
-      // south edge (y = s)
-      wall(a, s, b, s, 0, 1, t, s - 1, t, s - 1);
-      // west edge (x = 0)
-      wall(0, a, 0, b, -1, 0, 0, t, 0, t);
-      // east edge (x = s)
-      wall(s, b, s, a, 1, 0, s - 1, t, s - 1, t);
+    if (skirts) {
+      this.skirtGeo.dispose();
+      this.skirtGeo = this.buildSkirts();
+      this.skirts.geometry = this.skirtGeo;
     }
   }
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-  geo.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3));
-  geo.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
-  geo.setIndex(pos.length / 3 > 65535 ? new THREE.Uint32BufferAttribute(idx, 1) : new THREE.Uint16BufferAttribute(idx, 1));
-  geo.computeBoundingSphere();
-  geo.computeBoundingBox();
-  return geo;
+
+  private buildSkirts(): THREE.BufferGeometry {
+    const { field, look } = this.inp;
+    const s = field.size;
+    const pos: number[] = [];
+    const nor: number[] = [];
+    const col: number[] = [];
+    const idx: number[] = [];
+    const push = (x: number, y: number, z: number, nx: number, nz: number, c: THREE.Color) => {
+      pos.push(x, y, z);
+      nor.push(nx, 0, nz);
+      col.push(c.r, c.g, c.b);
+      return pos.length / 3 - 1;
+    };
+    const edgeH = (tx: number, ty: number, fx: number, fy: number) => {
+      const f = field.flat[ty * s + tx]!;
+      return f === f ? f : field.naturalAt(fx, fy);
+    };
+    const cliff = (h: number, top: number) => tmpC.copy(look.cliff).multiplyScalar(0.75 + 0.35 * clamp01(h - (top - 1)));
+    const skirt = (ax: number, ay: number, bx: number, by: number, horizontal: boolean) => {
+      for (let k = 0; k < 2; k++) {
+        const p0 = k * 0.5;
+        const p1 = p0 + 0.5;
+        const fx0 = horizontal ? bx : ax + p0;
+        const fy0 = horizontal ? ay + p0 : by;
+        const fx1 = horizontal ? bx : ax + p1;
+        const fy1 = horizontal ? ay + p1 : by;
+        const a0 = edgeH(ax, ay, fx0, fy0);
+        const a1 = edgeH(ax, ay, fx1, fy1);
+        const b0 = edgeH(bx, by, fx0, fy0);
+        const b1 = edgeH(bx, by, fx1, fy1);
+        if (Math.abs(a0 - b0) < 1e-4 && Math.abs(a1 - b1) < 1e-4) continue;
+        const aHigh = a0 + a1 > b0 + b1;
+        const nx = horizontal ? (aHigh ? 1 : -1) : 0;
+        const nz = horizontal ? 0 : aHigh ? 1 : -1;
+        const top = Math.max(a0, a1, b0, b1);
+        const v0 = push(fx0 * TILE, a0 * HS, fy0 * TILE, nx, nz, cliff(a0, top));
+        const v1 = push(fx1 * TILE, a1 * HS, fy1 * TILE, nx, nz, cliff(a1, top));
+        const v2 = push(fx0 * TILE, b0 * HS, fy0 * TILE, nx, nz, cliff(b0, top));
+        const v3 = push(fx1 * TILE, b1 * HS, fy1 * TILE, nx, nz, cliff(b1, top));
+        // single-sided, facing the low side (the step's sign flips both the normal and the winding,
+        // so only the edge orientation matters)
+        if (horizontal) idx.push(v0, v1, v2, v1, v3, v2);
+        else idx.push(v0, v2, v1, v1, v2, v3);
+      }
+    };
+    // only edges touching a flattened tile can step
+    const done = new Set<number>();
+    const edge = (ax: number, ay: number, horizontal: boolean) => {
+      const key = ((ay * s + ax) << 1) | (horizontal ? 1 : 0);
+      if (done.has(key)) return;
+      done.add(key);
+      if (horizontal && ax + 1 < s) skirt(ax, ay, ax + 1, ay, true);
+      if (!horizontal && ay + 1 < s) skirt(ax, ay, ax, ay + 1, false);
+    };
+    for (let ti = 0; ti < s * s; ti++) {
+      const f = field.flat[ti]!;
+      if (f !== f) continue;
+      const x = ti % s;
+      const y = (ti / s) | 0;
+      edge(x, y, true);
+      edge(x, y, false);
+      if (x > 0) edge(x - 1, y, true);
+      if (y > 0) edge(x, y - 1, false);
+    }
+    // diorama walls around the map
+    let minH = Infinity;
+    for (let i = 0; i < field.heights.length; i++) minH = Math.min(minH, field.heights[i]!);
+    const bottom = (Math.min(minH, field.waterLevel) - 1.2) * HS - 0.6;
+    const waterY = field.waterY;
+    const soilTop = new THREE.Color(look.cliff).multiplyScalar(0.9);
+    const soilBot = new THREE.Color(look.cliff).multiplyScalar(0.35);
+    const waterSide = new THREE.Color(look.deep).lerp(new THREE.Color("#9fd7ff"), 0.25);
+    const wall = (fx0: number, fy0: number, fx1: number, fy1: number, nx: number, nz: number, tx: number, ty: number) => {
+      const h0 = edgeH(tx, ty, fx0, fy0) * HS;
+      const h1 = edgeH(tx, ty, fx1, fy1) * HS;
+      const a = push(fx0 * TILE, h0, fy0 * TILE, nx, nz, soilTop);
+      const b = push(fx1 * TILE, h1, fy1 * TILE, nx, nz, soilTop);
+      const cc = push(fx0 * TILE, bottom, fy0 * TILE, nx, nz, soilBot);
+      const d = push(fx1 * TILE, bottom, fy1 * TILE, nx, nz, soilBot);
+      idx.push(a, cc, b, b, cc, d);
+      if (h0 < waterY || h1 < waterY) {
+        const w0 = push(fx0 * TILE, Math.max(h0, waterY), fy0 * TILE, nx, nz, waterSide);
+        const w1 = push(fx1 * TILE, Math.max(h1, waterY), fy1 * TILE, nx, nz, waterSide);
+        const g0 = push(fx0 * TILE, Math.min(h0, waterY), fy0 * TILE, nx, nz, waterSide);
+        const g1 = push(fx1 * TILE, Math.min(h1, waterY), fy1 * TILE, nx, nz, waterSide);
+        idx.push(w0, g0, w1, w1, g0, g1);
+      }
+    };
+    for (let t = 0; t < s; t++)
+      for (let k = 0; k < 2; k++) {
+        const a = t + k * 0.5;
+        const b = a + 0.5;
+        wall(b, 0, a, 0, 0, -1, t, 0);
+        wall(a, s, b, s, 0, 1, t, s - 1);
+        wall(0, a, 0, b, -1, 0, 0, t);
+        wall(s, b, s, a, 1, 0, s - 1, t);
+      }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+    geo.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3));
+    geo.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+    geo.setIndex(pos.length / 3 > 65535 ? new THREE.Uint32BufferAttribute(idx, 1) : new THREE.Uint16BufferAttribute(idx, 1));
+    geo.computeBoundingSphere();
+    return geo;
+  }
+
+  dispose() {
+    this.patchGeo.dispose();
+    this.skirtGeo.dispose();
+    this.group.removeFromParent();
+  }
 }
 
 export interface TerrainUniforms {
@@ -326,7 +416,7 @@ export function createTerrainMaterial(size: number, world: WorldUniforms, accent
       // grid while building
       if (uGrid > 0.0 && onTop > 0.0) {
         float line = 1.0 - smoothstep(0.0, max(aa, 0.02), edgeD - 0.006);
-        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.0), line * 0.22 * uGrid);
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.0), line * 0.12 * uGrid * (1.0 - smoothstep(0.08, 0.3, aa)));
       }
       // snow + wet
       diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.92, 0.95, 1.0), uSnow * smoothstep(0.6, 0.9, vTerrN.y) * 0.85);

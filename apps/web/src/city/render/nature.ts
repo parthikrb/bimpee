@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { hash01 } from "@bimpee/engine3d";
 import { TileFlag, TileKind } from "../sim/protocol";
 import { HS, TILE, type HeightField } from "./coords";
+import { sectorKey } from "./buildings";
 import type { CityAssets, Pool } from "./pools";
 
 const m4 = new THREE.Matrix4();
@@ -38,8 +39,9 @@ export class NatureLayer {
     private readonly climate: string,
   ) {}
 
+  private sector = "";
   private pool(id: string, shadow = true): Pool {
-    const p = this.assets.pool(id, { castShadow: shadow });
+    const p = this.assets.pool(id, { castShadow: shadow, key: this.sector });
     if (!this.pools.includes(p)) this.pools.push(p);
     return p;
   }
@@ -60,6 +62,7 @@ export class NatureLayer {
         const i = y * s + x;
         const c = cls[i]!;
         const h = (k: number) => hash01(x, y, k);
+        this.sector = sectorKey(x, y, s);
         if (c === 1) {
           const d = forest[i]! / 255;
           const list = d > 0.72 ? FOREST_BIG : d > 0.5 ? FOREST_MED : FOREST_SMALL;
@@ -83,7 +86,7 @@ export class NatureLayer {
           if (r < (arid ? 0.03 : 0.07)) {
             this.scatter(field, x, y, arid ? "rock_single_C" : h(11) < 0.5 ? "tree_single_A" : "tree_single_B", 0.75 + h(12) * 0.4, h);
             if (h(13) < 0.5) this.scatter(field, x, y, "bush", 1.4, (k) => h(k + 20));
-          } else if (r < 0.11) this.scatter(field, x, y, ROCKS[Math.floor(h(14) * ROCKS.length)]!, 1.2 + h(15) * 1.5, h);
+          } else if (r < 0.11) this.scatter(field, x, y, ROCKS[Math.floor(h(14) * ROCKS.length)]!, 1.2 + h(15) * 1.5, h, false);
           else if (r < 0.16 && !arid) this.scatter(field, x, y, "bush", 1.2 + h(16), h);
         } else if (c === 3) {
           // shallows next to land: reeds and lilies
@@ -110,12 +113,12 @@ export class NatureLayer {
     return true;
   }
 
-  private scatter(field: HeightField, x: number, y: number, model: string, scale: number, h: (k: number) => number) {
+  private scatter(field: HeightField, x: number, y: number, model: string, scale: number, h: (k: number) => number, shadow = true) {
     const fx = x + 0.2 + h(30) * 0.6;
     const fy = y + 0.2 + h(31) * 0.6;
     q.setFromAxisAngle(UP, h(32) * 6.28);
     m4.compose(v3.set(fx * TILE, field.naturalAt(fx, fy) * HS - 0.02, fy * TILE), q, s3.set(scale, scale, scale));
-    this.pool(model).add(m4);
+    this.pool(model, shadow).add(m4);
   }
 
   dispose() {
