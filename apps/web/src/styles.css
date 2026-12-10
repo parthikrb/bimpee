@@ -507,3 +507,106 @@
     opacity: 0;
   }
 }
+
+/* ---------------------------------------------------------------- city */
+.city-ui {
+  --glass: rgb(9 13 28 / 0.74);
+  --glass-strong: rgb(9 13 28 / 0.9);
+  --glass-line: rgb(255 255 255 / 0.1);
+  --city-accent: var(--world-accent);
+  --city-accent-text: var(--world-accent-text);
+  --good: #3bffb0;
+  --bad: #ff5470;
+  font-variant-numeric: tabular-nums;
+}
+.city-glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+  border-radius: 14px;
+  backdrop-filter: blur(14px) saturate(1.3);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.06) inset,
+    0 16px 40px -18px rgb(0 0 0 / 0.85);
+}
+.city-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 34px;
+  min-width: 34px;
+  padding: 0 0.5rem;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  color: var(--text);
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease;
+}
+.city-btn:hover:not(:disabled) {
+  background: rgb(255 255 255 / 0.08);
+}
+.city-btn[aria-pressed="true"],
+.city-btn[data-active="true"] {
+  background: color-mix(in oklab, var(--city-accent) 22%, transparent);
+  border-color: color-mix(in oklab, var(--city-accent) 70%, transparent);
+  color: #fff;
+}
+.city-btn[data-danger="true"][aria-pressed="true"] {
+  background: color-mix(in oklab, var(--danger) 25%, transparent);
+  border-color: color-mix(in oklab, var(--danger) 75%, transparent);
+}
+.city-label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.gazette-serif {
+  font-family: "Playfair Display", Georgia, "Times New Roman", serif;
+}
+.gazette-paper {
+  background:
+    linear-gradient(180deg, rgb(250 244 228 / 0.97), rgb(236 226 202 / 0.97));
+  color: #1d160c;
+}
+.ticker-track {
+  display: inline-flex;
+  gap: 3rem;
+  white-space: nowrap;
+  animation: ticker 40s linear infinite;
+}
+.ticker-wrap:hover .ticker-track {
+  animation-play-state: paused;
+}
+@keyframes ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.founding-rise {
+  transform-origin: 50% 100%;
+  animation: founding-rise 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes founding-rise {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track,
+  .founding-rise {
+    animation: none !important;
+  }
+}

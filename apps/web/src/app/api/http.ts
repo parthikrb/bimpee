@@ -13,6 +13,8 @@ export class ApiError extends Error {
   }
 }
 
+export type HttpMethod = "GET" | "POST" | "PUT" | "DELETE";
+
 export interface HttpDeps {
   /** "" for same-origin (Vite proxy) or e.g. "https://api.example.com" */
   baseUrl: string;
@@ -53,7 +55,7 @@ export function timeoutSignal(timeoutMs: number, outer?: AbortSignal) {
 
 export async function rawRequest(
   deps: HttpDeps,
-  method: "GET" | "POST",
+  method: HttpMethod,
   path: string,
   body: unknown,
   opts: RequestOpts,
@@ -97,7 +99,7 @@ export function toApiError(e: unknown, timedOut: boolean, outer: AbortSignal | u
 
 export async function requestJson<S extends z.ZodType>(
   deps: HttpDeps,
-  method: "GET" | "POST",
+  method: HttpMethod,
   path: string,
   body: unknown,
   schema: S,

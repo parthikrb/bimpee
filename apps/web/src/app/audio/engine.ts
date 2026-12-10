@@ -156,6 +156,13 @@ export function sfx(kind: SfxKind) {
   }
 }
 
+/** The shared music/SFX buses, for other games' graphs (the city ambience). Null until unlocked. */
+export function buses(): { music: Tone.Volume; sfx: Tone.Volume } | null {
+  if (!started) return null;
+  const c = ensureCore();
+  return { music: c.musicBus, sfx: c.sfxBus };
+}
+
 /** Stops music and releases everything (e.g. leaving to the title). */
 export function stopAll() {
   setWorld(null);
