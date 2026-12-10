@@ -1,8 +1,9 @@
 import { AnimatePresence, motion } from "motion/react";
-import { Calendar, Check, Dices, DoorOpen, Hash, Mail, Pencil, Sparkles, Users, X } from "lucide-react";
+import { ArrowLeft, Calendar, Check, Dices, DoorOpen, Hash, Mail, Sparkles, Users, X } from "lucide-react";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { dailyRoomId } from "@bimpee/shared";
-import { linkEmail, saveDisplayName, supabaseConfigured } from "../auth";
+import { linkEmail, supabaseConfigured } from "../auth";
+import { navigate } from "../router";
 import { forgeDaily, forgeRoom, forgeSolo } from "../flow";
 import { normalizeRoomCode, randomRoomCode } from "../lib/ids";
 import { memorySnippet } from "../services/memory";
@@ -11,6 +12,7 @@ import { useProfile } from "../store/profile";
 import { AiBadge } from "../ui/AiBadge";
 import { Backdrop } from "../ui/Backdrop";
 import { Logo } from "../ui/Logo";
+import { NameChip } from "../ui/NameChip";
 
 const WISHES = [
   "a drowned cathedral where jellyfish sing hymns",
@@ -58,6 +60,16 @@ export function TitleScreen() {
   return (
     <main className="relative min-h-dvh overflow-x-hidden">
       <Backdrop />
+      <a
+        href="#/"
+        className="btn btn-ghost absolute left-3 top-[max(12px,env(safe-area-inset-top))] z-20 !min-h-9 !px-3 !py-1 !text-[0.7rem]"
+        onClick={(e) => {
+          e.preventDefault();
+          navigate("hub");
+        }}
+      >
+        <ArrowLeft className="size-3.5" aria-hidden="true" /> Games
+      </a>
       <div className="relative z-10 mx-auto flex min-h-dvh max-w-2xl flex-col items-center justify-center gap-6 px-4 py-10">
         <div className="flex flex-col items-center text-center">
           <Logo />
@@ -144,66 +156,6 @@ export function TitleScreen() {
         </motion.div>
       </div>
     </main>
-  );
-}
-
-function NameChip() {
-  const name = useProfile((s) => s.displayName);
-  const [editing, setEditing] = useState(false);
-  const [draft, setDraft] = useState(name);
-  const inputRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    if (editing) inputRef.current?.select();
-  }, [editing]);
-
-  const save = async () => {
-    setEditing(false);
-    if (draft.trim() && draft !== name) await saveDisplayName(draft);
-  };
-
-  if (editing) {
-    return (
-      <span className="chip !py-0.5 !pr-1">
-        <input
-          ref={inputRef}
-          aria-label="Display name"
-          className="w-36 bg-transparent font-mono text-xs text-text outline-none"
-          value={draft}
-          maxLength={24}
-          onChange={(e) => setDraft(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter") {
-              e.preventDefault();
-              void save();
-            }
-            if (e.key === "Escape") {
-              e.stopPropagation();
-              setDraft(name);
-              setEditing(false);
-            }
-          }}
-          onBlur={() => void save()}
-        />
-        <button type="button" className="rounded p-1 hover:bg-white/10" aria-label="Save name" onMouseDown={(e) => e.preventDefault()} onClick={() => void save()}>
-          <Check className="size-3.5" />
-        </button>
-      </span>
-    );
-  }
-  return (
-    <button
-      type="button"
-      className="chip hover:border-white/30"
-      onClick={() => {
-        setDraft(name);
-        setEditing(true);
-      }}
-      aria-label={`Display name: ${name}. Edit`}
-    >
-      <span className="text-text">{name || "…"}</span>
-      <Pencil className="size-3 text-muted" aria-hidden="true" />
-    </button>
   );
 }
 

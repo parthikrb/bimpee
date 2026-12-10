@@ -58,6 +58,8 @@ beforeAll(() => {
   globalThis.fetch = (() => Promise.reject(new TypeError("offline"))) as typeof fetch;
   container = document.createElement("div");
   document.body.appendChild(container);
+  // The roguelite lives at #/worlds since the games hub took over #/.
+  window.location.hash = "#/worlds";
 });
 
 afterAll(() => {

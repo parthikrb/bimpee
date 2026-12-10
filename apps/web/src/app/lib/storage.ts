@@ -47,3 +47,31 @@ export function writeJson(key: string, value: unknown): void {
     /* ignore */
   }
 }
+
+/** Like writeString but reports failure (quota exceeded, storage disabled) so callers can prune and retry. */
+export function tryWriteString(key: string, value: string): boolean {
+  try {
+    const s = store();
+    if (!s) return false;
+    s.setItem(PREFIX + key, value);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Keys (without the prefix) that start with `prefix`. */
+export function listKeys(prefix: string): string[] {
+  const out: string[] = [];
+  try {
+    const s = store();
+    if (!s) return out;
+    for (let i = 0; i < s.length; i++) {
+      const k = s.key(i);
+      if (k?.startsWith(PREFIX + prefix)) out.push(k.slice(PREFIX.length));
+    }
+  } catch {
+    /* ignore */
+  }
+  return out;
+}

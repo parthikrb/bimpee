@@ -1,26 +1,24 @@
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { initAuth } from "./auth";
-import { applyPalette } from "./lib/palette";
-import { ForgeScreen } from "./screens/Forge";
-import { PlayScreen } from "./screens/Play";
-import { ResultsScreen } from "./screens/Results";
-import { TitleScreen } from "./screens/Title";
+import { HubScreen } from "./hub/Hub";
+import { useRoute, type Route } from "./router";
 import { checkHealth } from "./services/connectivity";
 import { refreshMemory } from "./services/memory";
-import { appStore, useApp, type AppState } from "./store/app";
 import { profileStore } from "./store/profile";
 
-/** The world currently on screen (drives the accent palette), or null on the title. */
-function screenWorld(s: AppState) {
-  if (s.screen === "forge") return s.forge?.status === "ready" ? (s.forge.forged?.world ?? null) : null;
-  if (s.screen === "play") return s.run?.world ?? null;
-  if (s.screen === "results") return s.results?.world ?? null;
-  return null;
-}
+/**
+ * The Bimpee games hub. Each game is its own lazily-loaded module so the
+ * launcher stays light: the roguelite shell and the city shell load on first
+ * visit, and each game's 3D engine loads only when play starts.
+ */
+const WorldsApp = lazy(() => import("./worlds/WorldsApp"));
+const CityApp = lazy(() => import("./city/CityApp"));
+
+const TITLES: Record<Route, string> = { hub: "Bimpee", worlds: "Bimpee Worlds", city: "Bimpee City" };
 
 export function App() {
-  const screen = useApp((s) => s.screen);
+  const route = useRoute();
 
   // Boot: auth (needed for memory) and health in parallel. Idempotent, so StrictMode's double effect is harmless.
   useEffect(() => {
@@ -33,21 +31,13 @@ export function App() {
     };
   }, []);
 
-  // Re-theme the whole shell from the world palette.
   useEffect(() => {
-    let last = screenWorld(appStore.getState());
-    applyPalette(last?.theme.palette ?? null);
-    return appStore.subscribe((s) => {
-      const w = screenWorld(s);
-      if (w === last) return;
-      last = w;
-      applyPalette(w?.theme.palette ?? null);
-    });
-  }, []);
+    document.title = TITLES[route];
+  }, [route]);
 
-  // While on the title and offline, quietly retry the backend every 30s.
+  // While on the hub and offline, quietly retry the backend every 30s.
   useEffect(() => {
-    if (screen !== "title") return;
+    if (route !== "hub") return;
     const id = setInterval(() => {
       if (profileStore.getState().ai === "offline") {
         void checkHealth().then((s) => {
@@ -56,18 +46,27 @@ export function App() {
       }
     }, 30_000);
     return () => clearInterval(id);
-  }, [screen]);
+  }, [route]);
 
   return (
     <MotionConfig reducedMotion="user">
       <AnimatePresence mode="wait">
-        <motion.div key={screen} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
-          {screen === "title" && <TitleScreen />}
-          {screen === "forge" && <ForgeScreen />}
-          {screen === "play" && <PlayScreen />}
-          {screen === "results" && <ResultsScreen />}
+        <motion.div key={route} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
+          <Suspense fallback={<RouteLoading route={route} />}>
+            {route === "hub" && <HubScreen />}
+            {route === "worlds" && <WorldsApp />}
+            {route === "city" && <CityApp />}
+          </Suspense>
         </motion.div>
       </AnimatePresence>
     </MotionConfig>
+  );
+}
+
+function RouteLoading({ route }: { route: Route }) {
+  return (
+    <div className="fixed inset-0 grid place-items-center bg-ink" role="status" aria-live="polite">
+      <p className="animate-pulse font-display text-sm uppercase tracking-[0.4em] text-accent-text motion-reduce:animate-none">Loading {TITLES[route]}…</p>
+    </div>
   );
 }
