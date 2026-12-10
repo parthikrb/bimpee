@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { Check, ChevronDown, ChevronUp, Crosshair, Droplets, Target, X, Zap } from "lucide-react";
 import { fmtInt, humanize } from "../../lib/format";
 import type { CitySession } from "../session";
-import { cityPlayStore, useCityPlay } from "../store";
+import { cityPlayStore, useCityPlay, type CityPlayState } from "../store";
 
 /** Tile inspector (for `inspect` events). */
 export function Inspector({ session }: { session: CitySession | null }) {
@@ -63,9 +63,11 @@ function Meter({ label, v, bad }: { label: string; v: number; bad?: boolean }) {
   );
 }
 
+const NO_GOALS: NonNullable<CityPlayState["hud"]>["goals"] = [];
+
 export function GoalsPanel() {
   const open = useCityPlay((s) => s.panels.goals);
-  const goals = useCityPlay((s) => s.hud?.goals ?? []);
+  const goals = useCityPlay((s) => s.hud?.goals ?? NO_GOALS);
   const toggle = () => cityPlayStore.setState((s) => ({ panels: { ...s.panels, goals: !s.panels.goals } }));
   return (
     <section className={`city-glass pointer-events-auto flex flex-col p-2.5 ${open ? "w-[min(92vw,300px)]" : "w-auto"}`} aria-label="Goals">

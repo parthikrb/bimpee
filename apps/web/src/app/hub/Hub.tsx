@@ -5,7 +5,7 @@ import { fmtInt, timeAgo } from "../lib/format";
 import { applyPalette } from "../lib/palette";
 import { navigate, type Route } from "../router";
 import { memorySnippet } from "../services/memory";
-import { lastCity, type LocalSaveMeta } from "../city/savesLocal";
+import { lastCity, SAVES_CHANGED_EVENT, type LocalSaveMeta } from "../city/savesLocal";
 import { useProfile } from "../store/profile";
 import { AiBadge } from "../ui/AiBadge";
 import { Logo } from "../ui/Logo";
@@ -23,9 +23,12 @@ export function HubScreen() {
     const refresh = () => setCity(lastCity());
     window.addEventListener("focus", refresh);
     window.addEventListener("storage", refresh);
+    // A city saved on the way out finishes after the hub mounts.
+    window.addEventListener(SAVES_CHANGED_EVENT, refresh);
     return () => {
       window.removeEventListener("focus", refresh);
       window.removeEventListener("storage", refresh);
+      window.removeEventListener(SAVES_CHANGED_EVENT, refresh);
     };
   }, []);
 

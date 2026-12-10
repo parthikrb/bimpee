@@ -110,13 +110,13 @@ export function emptyTelemetry(cityId: string, spec: CitySpec): CityTelemetry {
 // ---- offline replies --------------------------------------------------------------
 
 const TOPICS: { re: RegExp; topic: string }[] = [
+  { re: /\b(promise|i will|i'll|swear|commit)/i, topic: "promise" },
   { re: /\b(park|tree|green|nature|forest)/i, topic: "green" },
   { re: /\b(tax|taxes|money|budget|funds|cost)/i, topic: "money" },
   { re: /\b(power|coal|wind|solar|energy|electric)/i, topic: "power" },
   { re: /\b(factory|industr|jobs|work)/i, topic: "industry" },
   { re: /\b(school|science|research|study|clinic|health)/i, topic: "knowledge" },
   { re: /\b(disaster|quake|earthquake|tornado|flood|fire|meteor|safe)/i, topic: "safety" },
-  { re: /\b(promise|i will|i'll|swear|commit)/i, topic: "promise" },
   { re: /\b(hello|hi|hey|greetings|good (morning|evening))/i, topic: "hello" },
 ];
 

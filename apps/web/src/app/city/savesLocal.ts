@@ -10,6 +10,16 @@ import { readJson, readString, tryWriteString, writeJson, writeString } from "..
  *   city.hidden         string[]          server save ids the player deleted here
  */
 export const KEEP_PER_CITY = 3;
+/** Fired on window after local saves change (the hub's "continue" line listens). */
+export const SAVES_CHANGED_EVENT = "bimpee:city-saves";
+
+function announce() {
+  try {
+    if (typeof window !== "undefined") window.dispatchEvent(new Event(SAVES_CHANGED_EVENT));
+  } catch {
+    /* non-DOM env */
+  }
+}
 const INDEX_KEY = "city.index";
 const HIDDEN_KEY = "city.hidden";
 const slotKey = (cityId: string) => `city.save.${cityId}`;
@@ -116,12 +126,14 @@ export function writeLocalSave(cityId: string, slot: LocalSaveSlot, keep = KEEP_
     accent: slot.spec.palette.accent,
   };
   writeIndex([meta, ...readIndex().filter((m) => m.cityId !== cityId)]);
+  announce();
   return { ok: true, kept: slots.length, pruned };
 }
 
 export function deleteLocalCity(cityId: string) {
   writeString(slotKey(cityId), null);
   writeIndex(readIndex().filter((m) => m.cityId !== cityId));
+  announce();
 }
 
 export function hiddenServerSaves(): Set<string> {

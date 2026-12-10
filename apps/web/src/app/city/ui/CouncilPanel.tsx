@@ -1,17 +1,21 @@
 import { ArrowLeft, ChevronDown, ChevronUp, Gavel, MessageSquare, Send } from "lucide-react";
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import type { CitySpec, CouncilMember } from "@bimpee/shared/city";
+import type { Motion } from "../../../city/sim/protocol";
 import { firstName, ROLE_LABEL, type ChatMessage } from "../council";
 import type { CitySession } from "../session";
 import { cityPlayStore, useCityPlay } from "../store";
 import { Avatar } from "./Avatar";
 import { useTypewriter } from "./useTypewriter";
 
+const NO_MOTIONS: Motion[] = [];
+const NO_MESSAGES: ChatMessage[] = [];
+
 /** Right dock: council members, open motions, and per-member chat. */
 export function CouncilPanel({ session, spec }: { session: CitySession | null; spec: CitySpec }) {
   const open = useCityPlay((s) => s.panels.council);
   const chatMember = useCityPlay((s) => s.chatMember);
-  const motions = useCityPlay((s) => s.hud?.motions ?? []);
+  const motions = useCityPlay((s) => s.hud?.motions ?? NO_MOTIONS);
   const member = spec.council.find((m) => m.id === chatMember) ?? null;
   const toggle = () => cityPlayStore.setState((s) => ({ panels: { ...s.panels, council: !s.panels.council } }));
 
@@ -33,7 +37,7 @@ export function CouncilPanel({ session, spec }: { session: CitySession | null; s
 function Overview({ session, spec }: { session: CitySession | null; spec: CitySpec }) {
   const approval = useCityPlay((s) => s.telemetry?.councilApproval);
   const memory = useCityPlay((s) => s.councilMemory);
-  const motions = useCityPlay((s) => s.hud?.motions ?? []);
+  const motions = useCityPlay((s) => s.hud?.motions ?? NO_MOTIONS);
   const day = useCityPlay((s) => s.hud?.day ?? 1);
   return (
     <div className="thin-scroll flex min-h-0 flex-col gap-3 overflow-y-auto p-3">
@@ -120,7 +124,7 @@ export function Approval({ v, name }: { v: number; name: string }) {
 }
 
 function ChatDrawer({ session, member }: { session: CitySession | null; member: CouncilMember }) {
-  const msgs = useCityPlay((s) => s.chats[member.id] ?? []);
+  const msgs = useCityPlay((s) => s.chats[member.id] ?? NO_MESSAGES);
   const streaming = useCityPlay((s) => (s.streaming?.memberId === member.id ? s.streaming.text : null));
   const busy = useCityPlay((s) => s.streaming !== null);
   const approval = useCityPlay((s) => s.telemetry?.councilApproval[member.id] ?? s.councilMemory[member.id]?.approval ?? 0);
