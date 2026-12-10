@@ -212,7 +212,7 @@ async function main() {
     for (const tex of doc.getRoot().listTextures()) tex.dispose();
     const scene = doc.getRoot().getDefaultScene() ?? doc.getRoot().listScenes()[0];
     const b = getBounds(scene);
-    await doc.transform(dedup(), prune(), weld(), unpartition(), meshopt({ encoder: MeshoptEncoder, level: "medium" }));
+    await doc.transform(dedup(), prune({ keepAttributes: true }), weld(), unpartition(), meshopt({ encoder: MeshoptEncoder, level: "medium" }));
     const bytes = await io.writeBinary(doc);
     const file = path.join(OUT, pack, `${id}.glb`);
     fs.writeFileSync(file, bytes);

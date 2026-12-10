@@ -67,7 +67,7 @@
     ]
    },
    "tris": 828,
-   "bytes": 11292
+   "bytes": 16652
   },
   "building_B": {
    "url": "/assets/city/citybits/building_B.glb",
@@ -93,7 +93,7 @@
     ]
    },
    "tris": 1082,
-   "bytes": 14332
+   "bytes": 21092
   },
   "building_C": {
    "url": "/assets/city/citybits/building_C.glb",
@@ -119,7 +119,7 @@
     ]
    },
    "tris": 1020,
-   "bytes": 13512
+   "bytes": 19340
   },
   "building_D": {
    "url": "/assets/city/citybits/building_D.glb",
@@ -145,7 +145,7 @@
     ]
    },
    "tris": 1118,
-   "bytes": 14784
+   "bytes": 21400
   },
   "building_E": {
    "url": "/assets/city/citybits/building_E.glb",
@@ -171,7 +171,7 @@
     ]
    },
    "tris": 1356,
-   "bytes": 17720
+   "bytes": 25992
   },
   "building_F": {
    "url": "/assets/city/citybits/building_F.glb",
@@ -197,7 +197,7 @@
     ]
    },
    "tris": 1389,
-   "bytes": 17688
+   "bytes": 25016
   },
   "building_G": {
    "url": "/assets/city/citybits/building_G.glb",
@@ -223,7 +223,7 @@
     ]
    },
    "tris": 1711,
-   "bytes": 21932
+   "bytes": 31800
   },
   "building_H": {
    "url": "/assets/city/citybits/building_H.glb",
@@ -249,7 +249,7 @@
     ]
    },
    "tris": 1885,
-   "bytes": 24152
+   "bytes": 35088
   },
   "road_straight": {
    "url": "/assets/city/citybits/road_straight.glb",
@@ -275,7 +275,7 @@
     ]
    },
    "tris": 58,
-   "bytes": 2308
+   "bytes": 3004
   },
   "road_straight_crossing": {
    "url": "/assets/city/citybits/road_straight_crossing.glb",
@@ -301,7 +301,7 @@
     ]
    },
    "tris": 64,
-   "bytes": 2368
+   "bytes": 3092
   },
   "road_corner": {
    "url": "/assets/city/citybits/road_corner.glb",
@@ -327,7 +327,7 @@
     ]
    },
    "tris": 152,
-   "bytes": 3004
+   "bytes": 3968
   },
   "road_corner_curved": {
    "url": "/assets/city/citybits/road_corner_curved.glb",
@@ -353,7 +353,7 @@
     ]
    },
    "tris": 172,
-   "bytes": 3156
+   "bytes": 4056
   },
   "road_tsplit": {
    "url": "/assets/city/citybits/road_tsplit.glb",
@@ -379,7 +379,7 @@
     ]
    },
    "tris": 138,
-   "bytes": 2916
+   "bytes": 3924
   },
   "road_junction": {
    "url": "/assets/city/citybits/road_junction.glb",
@@ -405,7 +405,7 @@
     ]
    },
    "tris": 170,
-   "bytes": 3168
+   "bytes": 4364
   },
   "base": {
    "url": "/assets/city/citybits/base.glb",
@@ -431,7 +431,7 @@
     ]
    },
    "tris": 60,
-   "bytes": 2176
+   "bytes": 2936
   },
   "car_sedan": {
    "url": "/assets/city/citybits/car_sedan.glb",
@@ -457,7 +457,7 @@
     ]
    },
    "tris": 1078,
-   "bytes": 15832
+   "bytes": 21648
   },
   "car_hatchback": {
    "url": "/assets/city/citybits/car_hatchback.glb",
@@ -483,7 +483,7 @@
     ]
    },
    "tris": 1050,
-   "bytes": 15428
+   "bytes": 21156
   },
   "car_stationwagon": {
    "url": "/assets/city/citybits/car_stationwagon.glb",
@@ -509,7 +509,7 @@
     ]
    },
    "tris": 1090,
-   "bytes": 16024
+   "bytes": 22060
   },
   "car_taxi": {
    "url": "/assets/city/citybits/car_taxi.glb",
@@ -535,7 +535,7 @@
     ]
    },
    "tris": 1112,
-   "bytes": 16364
+   "bytes": 22408
   },
   "car_police": {
    "url": "/assets/city/citybits/car_police.glb",
@@ -561,7 +561,7 @@
     ]
    },
    "tris": 1172,
-   "bytes": 16740
+   "bytes": 23212
   },
   "spacetruck": {
    "url": "/assets/city/spacebits/spacetruck.glb",
@@ -587,7 +587,7 @@
     ]
    },
    "tris": 974,
-   "bytes": 14756
+   "bytes": 20984
   },
   "streetlight": {
    "url": "/assets/city/citybits/streetlight.glb",
@@ -613,7 +613,7 @@
     ]
    },
    "tris": 176,
-   "bytes": 3952
+   "bytes": 5000
   },
   "trafficlight_A": {
    "url": "/assets/city/citybits/trafficlight_A.glb",
@@ -639,7 +639,7 @@
     ]
    },
    "tris": 508,
-   "bytes": 8244
+   "bytes": 13064
   },
   "trafficlight_B": {
    "url": "/assets/city/citybits/trafficlight_B.glb",
@@ -665,7 +665,7 @@
     ]
    },
    "tris": 636,
-   "bytes": 9524
+   "bytes": 14904
   },
   "trafficlight_C": {
    "url": "/assets/city/citybits/trafficlight_C.glb",
@@ -691,7 +691,7 @@
     ]
    },
    "tris": 444,
-   "bytes": 7040
+   "bytes": 10652
   },
   "bench": {
    "url": "/assets/city/citybits/bench.glb",
@@ -717,7 +717,7 @@
     ]
    },
    "tris": 44,
-   "bytes": 2392
+   "bytes": 2964
   },
   "firehydrant": {
    "url": "/assets/city/citybits/firehydrant.glb",
@@ -743,7 +743,7 @@
     ]
    },
    "tris": 180,
-   "bytes": 3760
+   "bytes": 5060
   },
   "dumpster": {
    "url": "/assets/city/citybits/dumpster.glb",
@@ -769,7 +769,7 @@
     ]
    },
    "tris": 126,
-   "bytes": 3744
+   "bytes": 5144
   },
   "trash_A": {
    "url": "/assets/city/citybits/trash_A.glb",
@@ -795,7 +795,7 @@
     ]
    },
    "tris": 18,
-   "bytes": 2064
+   "bytes": 2508
   },
   "trash_B": {
    "url": "/assets/city/citybits/trash_B.glb",
@@ -821,7 +821,7 @@
     ]
    },
    "tris": 18,
-   "bytes": 2072
+   "bytes": 2516
   },
   "bush": {
    "url": "/assets/city/citybits/bush.glb",
@@ -847,7 +847,7 @@
     ]
    },
    "tris": 72,
-   "bytes": 2752
+   "bytes": 3384
   },
   "box_A": {
    "url": "/assets/city/citybits/box_A.glb",
@@ -873,7 +873,7 @@
     ]
    },
    "tris": 32,
-   "bytes": 2180
+   "bytes": 2816
   },
   "box_B": {
    "url": "/assets/city/citybits/box_B.glb",
@@ -899,7 +899,7 @@
     ]
    },
    "tris": 20,
-   "bytes": 2132
+   "bytes": 2644
   },
   "watertower": {
    "url": "/assets/city/citybits/watertower.glb",
@@ -925,7 +925,7 @@
     ]
    },
    "tris": 146,
-   "bytes": 3784
+   "bytes": 4996
   },
   "windturbine_tall_fan": {
    "url": "/assets/city/spacebits/windturbine_tall_fan.glb",
@@ -952,7 +952,7 @@
     ]
    },
    "tris": 444,
-   "bytes": 6320
+   "bytes": 10340
   },
   "windturbine_tall": {
    "url": "/assets/city/spacebits/windturbine_tall.glb",
@@ -987,7 +987,7 @@
     ]
    },
    "tris": 188,
-   "bytes": 4284
+   "bytes": 5480
   },
   "windturbine_low_fan": {
    "url": "/assets/city/spacebits/windturbine_low_fan.glb",
@@ -1014,7 +1014,7 @@
     ]
    },
    "tris": 572,
-   "bytes": 7216
+   "bytes": 13972
   },
   "windturbine_low": {
    "url": "/assets/city/spacebits/windturbine_low.glb",
@@ -1049,7 +1049,7 @@
     ]
    },
    "tris": 254,
-   "bytes": 6436
+   "bytes": 8672
   },
   "solarpanel": {
    "url": "/assets/city/spacebits/solarpanel.glb",
@@ -1075,7 +1075,7 @@
     ]
    },
    "tris": 118,
-   "bytes": 3120
+   "bytes": 4272
   },
   "roofmodule_solarpanels": {
    "url": "/assets/city/spacebits/roofmodule_solarpanels.glb",
@@ -1101,7 +1101,7 @@
     ]
    },
    "tris": 284,
-   "bytes": 4932
+   "bytes": 7408
   },
   "structure_low": {
    "url": "/assets/city/spacebits/structure_low.glb",
@@ -1127,7 +1127,7 @@
     ]
    },
    "tris": 422,
-   "bytes": 8028
+   "bytes": 11748
   },
   "structure_tall": {
    "url": "/assets/city/spacebits/structure_tall.glb",
@@ -1153,7 +1153,7 @@
     ]
    },
    "tris": 670,
-   "bytes": 11808
+   "bytes": 17432
   },
   "drill_structure": {
    "url": "/assets/city/spacebits/drill_structure.glb",
@@ -1179,7 +1179,7 @@
     ]
    },
    "tris": 1198,
-   "bytes": 19208
+   "bytes": 27632
   },
   "cargodepot_A": {
    "url": "/assets/city/spacebits/cargodepot_A.glb",
@@ -1205,7 +1205,7 @@
     ]
    },
    "tris": 924,
-   "bytes": 11576
+   "bytes": 20504
   },
   "cargodepot_B": {
    "url": "/assets/city/spacebits/cargodepot_B.glb",
@@ -1231,7 +1231,7 @@
     ]
    },
    "tris": 966,
-   "bytes": 12724
+   "bytes": 21692
   },
   "cargodepot_C": {
    "url": "/assets/city/spacebits/cargodepot_C.glb",
@@ -1257,7 +1257,7 @@
     ]
    },
    "tris": 1310,
-   "bytes": 14084
+   "bytes": 28920
   },
   "basemodule_A": {
    "url": "/assets/city/spacebits/basemodule_A.glb",
@@ -1283,7 +1283,7 @@
     ]
    },
    "tris": 586,
-   "bytes": 9916
+   "bytes": 13760
   },
   "basemodule_B": {
    "url": "/assets/city/spacebits/basemodule_B.glb",
@@ -1309,7 +1309,7 @@
     ]
    },
    "tris": 620,
-   "bytes": 10844
+   "bytes": 15408
   },
   "basemodule_C": {
    "url": "/assets/city/spacebits/basemodule_C.glb",
@@ -1335,7 +1335,7 @@
     ]
    },
    "tris": 644,
-   "bytes": 11296
+   "bytes": 15336
   },
   "basemodule_E": {
    "url": "/assets/city/spacebits/basemodule_E.glb",
@@ -1361,7 +1361,7 @@
     ]
    },
    "tris": 732,
-   "bytes": 11884
+   "bytes": 17812
   },
   "basemodule_garage": {
    "url": "/assets/city/spacebits/basemodule_garage.glb",
@@ -1387,7 +1387,7 @@
     ]
    },
    "tris": 770,
-   "bytes": 13492
+   "bytes": 18836
   },
   "containers_A": {
    "url": "/assets/city/spacebits/containers_A.glb",
@@ -1413,7 +1413,7 @@
     ]
    },
    "tris": 280,
-   "bytes": 4884
+   "bytes": 7928
   },
   "containers_B": {
    "url": "/assets/city/spacebits/containers_B.glb",
@@ -1439,7 +1439,7 @@
     ]
    },
    "tris": 280,
-   "bytes": 4884
+   "bytes": 7936
   },
   "containers_C": {
    "url": "/assets/city/spacebits/containers_C.glb",
@@ -1465,7 +1465,7 @@
     ]
    },
    "tris": 280,
-   "bytes": 4884
+   "bytes": 7928
   },
   "containers_D": {
    "url": "/assets/city/spacebits/containers_D.glb",
@@ -1491,7 +1491,7 @@
     ]
    },
    "tris": 280,
-   "bytes": 4884
+   "bytes": 7936
   },
   "cargo_A_stacked": {
    "url": "/assets/city/spacebits/cargo_A_stacked.glb",
@@ -1517,7 +1517,7 @@
     ]
    },
    "tris": 488,
-   "bytes": 6396
+   "bytes": 13000
   },
   "cargo_B_packed": {
    "url": "/assets/city/spacebits/cargo_B_packed.glb",
@@ -1543,7 +1543,7 @@
     ]
    },
    "tris": 176,
-   "bytes": 3268
+   "bytes": 5020
   },
   "lights": {
    "url": "/assets/city/spacebits/lights.glb",
@@ -1569,7 +1569,7 @@
     ]
    },
    "tris": 356,
-   "bytes": 7108
+   "bytes": 9148
   },
   "landingpad_small": {
    "url": "/assets/city/spacebits/landingpad_small.glb",
@@ -1595,7 +1595,7 @@
     ]
    },
    "tris": 454,
-   "bytes": 6828
+   "bytes": 11680
   },
   "rocks_A": {
    "url": "/assets/city/spacebits/rocks_A.glb",
@@ -1621,7 +1621,7 @@
     ]
    },
    "tris": 88,
-   "bytes": 3272
+   "bytes": 4424
   },
   "rocks_B": {
    "url": "/assets/city/spacebits/rocks_B.glb",
@@ -1647,7 +1647,7 @@
     ]
    },
    "tris": 160,
-   "bytes": 4388
+   "bytes": 5836
   },
   "rock_A": {
    "url": "/assets/city/spacebits/rock_A.glb",
@@ -1673,7 +1673,7 @@
     ]
    },
    "tris": 30,
-   "bytes": 2288
+   "bytes": 2956
   },
   "trees_A_small": {
    "url": "/assets/city/medieval/trees_A_small.glb",
@@ -1699,7 +1699,7 @@
     ]
    },
    "tris": 432,
-   "bytes": 9052
+   "bytes": 12856
   },
   "trees_A_medium": {
    "url": "/assets/city/medieval/trees_A_medium.glb",
@@ -1725,7 +1725,7 @@
     ]
    },
    "tris": 480,
-   "bytes": 9732
+   "bytes": 13980
   },
   "trees_A_large": {
    "url": "/assets/city/medieval/trees_A_large.glb",
@@ -1751,7 +1751,7 @@
     ]
    },
    "tris": 864,
-   "bytes": 15760
+   "bytes": 22892
   },
   "trees_B_small": {
    "url": "/assets/city/medieval/trees_B_small.glb",
@@ -1777,7 +1777,7 @@
     ]
    },
    "tris": 660,
-   "bytes": 8264
+   "bytes": 10376
   },
   "trees_B_medium": {
    "url": "/assets/city/medieval/trees_B_medium.glb",
@@ -1803,7 +1803,7 @@
     ]
    },
    "tris": 1100,
-   "bytes": 12580
+   "bytes": 15904
   },
   "trees_B_large": {
    "url": "/assets/city/medieval/trees_B_large.glb",
@@ -1829,7 +1829,7 @@
     ]
    },
    "tris": 1540,
-   "bytes": 16756
+   "bytes": 21280
   },
   "tree_single_A": {
    "url": "/assets/city/medieval/tree_single_A.glb",
@@ -1855,7 +1855,7 @@
     ]
    },
    "tris": 50,
-   "bytes": 2692
+   "bytes": 3428
   },
   "tree_single_B": {
    "url": "/assets/city/medieval/tree_single_B.glb",
@@ -1881,7 +1881,7 @@
     ]
    },
    "tris": 220,
-   "bytes": 3968
+   "bytes": 4900
   },
   "rock_single_A": {
    "url": "/assets/city/medieval/rock_single_A.glb",
@@ -1907,7 +1907,7 @@
     ]
    },
    "tris": 18,
-   "bytes": 2156
+   "bytes": 2648
   },
   "rock_single_B": {
    "url": "/assets/city/medieval/rock_single_B.glb",
@@ -1933,7 +1933,7 @@
     ]
    },
    "tris": 26,
-   "bytes": 2332
+   "bytes": 2836
   },
   "rock_single_C": {
    "url": "/assets/city/medieval/rock_single_C.glb",
@@ -1959,7 +1959,7 @@
     ]
    },
    "tris": 40,
-   "bytes": 2464
+   "bytes": 3008
   },
   "rock_single_D": {
    "url": "/assets/city/medieval/rock_single_D.glb",
@@ -1985,7 +1985,7 @@
     ]
    },
    "tris": 22,
-   "bytes": 2216
+   "bytes": 2740
   },
   "rock_single_E": {
    "url": "/assets/city/medieval/rock_single_E.glb",
@@ -2011,7 +2011,7 @@
     ]
    },
    "tris": 71,
-   "bytes": 2964
+   "bytes": 3716
   },
   "hill_single_A": {
    "url": "/assets/city/medieval/hill_single_A.glb",
@@ -2037,7 +2037,7 @@
     ]
    },
    "tris": 60,
-   "bytes": 2788
+   "bytes": 3452
   },
   "cloud_big": {
    "url": "/assets/city/medieval/cloud_big.glb",
@@ -2063,7 +2063,7 @@
     ]
    },
    "tris": 672,
-   "bytes": 6812
+   "bytes": 8244
   },
   "cloud_small": {
    "url": "/assets/city/medieval/cloud_small.glb",
@@ -2089,7 +2089,7 @@
     ]
    },
    "tris": 366,
-   "bytes": 4624
+   "bytes": 5604
   },
   "waterplant_A": {
    "url": "/assets/city/medieval/waterplant_A.glb",
@@ -2115,7 +2115,7 @@
     ]
    },
    "tris": 66,
-   "bytes": 2888
+   "bytes": 3640
   },
   "waterplant_B": {
    "url": "/assets/city/medieval/waterplant_B.glb",
@@ -2141,7 +2141,7 @@
     ]
    },
    "tris": 162,
-   "bytes": 3800
+   "bytes": 4740
   },
   "waterlily_A": {
    "url": "/assets/city/medieval/waterlily_A.glb",
@@ -2167,7 +2167,7 @@
     ]
    },
    "tris": 68,
-   "bytes": 2616
+   "bytes": 3184
   },
   "waterlily_B": {
    "url": "/assets/city/medieval/waterlily_B.glb",
@@ -2193,7 +2193,7 @@
     ]
    },
    "tris": 68,
-   "bytes": 2668
+   "bytes": 3256
   },
   "windmill_fan": {
    "url": "/assets/city/medieval/windmill_fan.glb",
@@ -2220,7 +2220,7 @@
     ]
    },
    "tris": 360,
-   "bytes": 6892
+   "bytes": 9948
   },
   "windmill": {
    "url": "/assets/city/medieval/windmill.glb",
@@ -2255,7 +2255,7 @@
     ]
    },
    "tris": 2293,
-   "bytes": 28972
+   "bytes": 42396
   },
   "watermill_wheel": {
    "url": "/assets/city/medieval/watermill_wheel.glb",
@@ -2282,7 +2282,7 @@
     ]
    },
    "tris": 608,
-   "bytes": 8484
+   "bytes": 11932
   },
   "watermill": {
    "url": "/assets/city/medieval/watermill.glb",
@@ -2317,7 +2317,7 @@
     ]
    },
    "tris": 1313,
-   "bytes": 17020
+   "bytes": 25100
   },
   "church": {
    "url": "/assets/city/medieval/church.glb",
@@ -2343,7 +2343,7 @@
     ]
    },
    "tris": 1601,
-   "bytes": 19504
+   "bytes": 28320
   },
   "market": {
    "url": "/assets/city/medieval/market.glb",
@@ -2369,7 +2369,7 @@
     ]
    },
    "tris": 3125,
-   "bytes": 34048
+   "bytes": 49508
   },
   "tower": {
    "url": "/assets/city/medieval/tower.glb",
@@ -2395,7 +2395,7 @@
     ]
    },
    "tris": 2138,
-   "bytes": 27864
+   "bytes": 36384
   },
   "well": {
    "url": "/assets/city/medieval/well.glb",
@@ -2421,7 +2421,7 @@
     ]
    },
    "tris": 726,
-   "bytes": 10844
+   "bytes": 15468
   },
   "building_destroyed": {
    "url": "/assets/city/medieval/building_destroyed.glb",
@@ -2447,7 +2447,7 @@
     ]
    },
    "tris": 882,
-   "bytes": 15340
+   "bytes": 20848
   },
   "scaffolding": {
    "url": "/assets/city/medieval/scaffolding.glb",
@@ -2473,7 +2473,7 @@
     ]
    },
    "tris": 2672,
-   "bytes": 33900
+   "bytes": 54092
   },
   "flag_red": {
    "url": "/assets/city/medieval/flag_red.glb",
@@ -2499,7 +2499,7 @@
     ]
    },
    "tris": 48,
-   "bytes": 2536
+   "bytes": 3100
   },
   "flag_blue": {
    "url": "/assets/city/medieval/flag_blue.glb",
@@ -2525,7 +2525,7 @@
     ]
    },
    "tris": 48,
-   "bytes": 2536
+   "bytes": 3104
   },
   "crate_A_big": {
    "url": "/assets/city/medieval/crate_A_big.glb",
@@ -2551,7 +2551,7 @@
     ]
    },
    "tris": 132,
-   "bytes": 3340
+   "bytes": 4368
   },
   "crate_B_small": {
    "url": "/assets/city/medieval/crate_B_small.glb",
@@ -2577,7 +2577,7 @@
     ]
    },
    "tris": 132,
-   "bytes": 3344
+   "bytes": 4344
   },
   "barrel": {
    "url": "/assets/city/medieval/barrel.glb",
@@ -2603,7 +2603,7 @@
     ]
    },
    "tris": 240,
-   "bytes": 4544
+   "bytes": 7728
   },
   "tent": {
    "url": "/assets/city/medieval/tent.glb",
@@ -2629,7 +2629,7 @@
     ]
    },
    "tris": 86,
-   "bytes": 2944
+   "bytes": 3808
   },
   "resource_lumber": {
    "url": "/assets/city/medieval/resource_lumber.glb",
@@ -2655,7 +2655,7 @@
     ]
    },
    "tris": 220,
-   "bytes": 3844
+   "bytes": 6952
   },
   "resource_stone": {
    "url": "/assets/city/medieval/resource_stone.glb",
@@ -2681,7 +2681,7 @@
     ]
    },
    "tris": 220,
-   "bytes": 3816
+   "bytes": 6856
   },
   "wheelbarrow": {
    "url": "/assets/city/medieval/wheelbarrow.glb",
@@ -2707,7 +2707,7 @@
     ]
    },
    "tris": 396,
-   "bytes": 6380
+   "bytes": 8564
   },
   "pallet": {
    "url": "/assets/city/medieval/pallet.glb",
@@ -2733,8 +2733,8 @@
     ]
    },
    "tris": 72,
-   "bytes": 2700
+   "bytes": 3456
   }
  },
- "totalBytes": 940945
+ "totalBytes": 1332237
 }
