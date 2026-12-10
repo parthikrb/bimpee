@@ -53,6 +53,7 @@ const GOLD = new THREE.Color("#ffb066");
 const NOON = new THREE.Color("#fff6e8");
 const DUSK = new THREE.Color("#ff8a5c");
 const MOON = new THREE.Color("#9fb8ff");
+const WHITE = new THREE.Color(1, 1, 1);
 
 /**
  * Sun/moon path and colours for an hour (0..24) using the city palette's
@@ -88,17 +89,17 @@ export function computeDaylight(hour: number, skyDay: THREE.Color, skyNight: THR
   } else {
     out.lightDir.copy(out.moonDir);
     out.lightColor.copy(MOON);
-    out.lightIntensity = 0.32;
+    out.lightIntensity = 0.55;
   }
   // sky: palette day sky vs night sky, warm horizon at golden hour
   c1.copy(skyDay).lerp(skyNight, out.night);
   out.zenith.copy(c1).multiplyScalar(0.78 + 0.1 * (1 - out.night));
-  c2.copy(skyDay).lerp(new THREE.Color(1, 1, 1), 0.45).lerp(skyNight, out.night * 0.92);
+  c2.copy(skyDay).lerp(WHITE, 0.45).lerp(skyNight, out.night * 0.92);
   c2.lerp(DUSK, out.golden * 0.75);
   out.horizon.copy(c2);
-  out.hemiSky.copy(c1).lerp(new THREE.Color(1, 1, 1), 0.3 * (1 - out.night));
-  out.hemiGround.copy(ground).multiplyScalar(0.55).lerp(skyNight, out.night * 0.7);
-  out.hemiIntensity = 0.45 + 0.75 * (1 - out.night);
+  out.hemiSky.copy(c1).lerp(WHITE, 0.3 * (1 - out.night)).lerp(MOON, out.night * 0.35);
+  out.hemiGround.copy(ground).multiplyScalar(0.55).lerp(skyNight, out.night * 0.5);
+  out.hemiIntensity = 0.35 + 0.5 * (1 - out.night);
   out.fogColor.copy(out.horizon).lerp(out.zenith, 0.25);
   out.envIntensity = 0.25 + 0.75 * (1 - out.night);
   return out;

@@ -142,7 +142,7 @@ export class BuildingLayer {
   private add(b: BuildingInfo, animate: boolean) {
     const recipe = recipeFor(b);
     const tint = b.type === "res" || b.type === "com" || b.type === "ind" ? this.roofs[b.variant % this.roofs.length]!.clone() : WHITE.clone();
-    if (b.type === "ind") tint.lerp(WHITE, 0.55);
+    if (b.type === "ind") tint.lerp(WHITE, 0.8);
     const e: BuildingEntry = { info: b, recipe, insts: [], root: new THREE.Matrix4(), cx: 0, cy: 0, cz: 0, yaw: yawForRot(b.rot), tint, pop: animate ? 0 : 1, sink: 0, key: keyOf(b) };
     for (const piece of recipe.pieces) {
       if (!this.assets.has(piece.model)) continue;

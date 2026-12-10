@@ -178,7 +178,7 @@ export class CityView {
         toneMapping: "aces",
       }),
     );
-    this.post.grade.set("uSat", 1.12);
+    this.post.grade.set("uSat", 1.0);
     this.post.grade.set("uContrast", 1.04);
     this.rh.onResize((w, h) => {
       this.camera.aspect = w / h;
@@ -400,10 +400,11 @@ export class CityView {
     let h = msg.hour;
     while (h < this.hour - 12) h += 24;
     while (h > this.hour + 12) h -= 24;
-    this.targetHour = h;
+    this.targetHour = this.hourOverride ?? h;
     for (const e of msg.events) this.onEvent(e);
   }
   private targetHour = 8;
+  private hourOverride: number | null = null;
 
   private onEvent(e: CityEvent) {
     const f = this.field;
@@ -446,8 +447,12 @@ export class CityView {
     const p = this.particles;
     p.burst(PK.dust, entry.cx, entry.cy + 0.4, entry.cz, cause === "bulldoze" ? 20 : 45, 3, 1.4, 2.6, 0.4);
     p.burst(PK.smoke, entry.cx, entry.cy + entry.height * 0.5, entry.cz, 14, 1.2, 1.6, 4, 1);
-    if (this.physics && cause !== "bulldoze") {
-      const chunks = chunkBuilding(bounds, id * 7919 + 13);
+    const now = this.time;
+    this.recentCollapses = this.recentCollapses.filter((t) => now - t < 1.5);
+    this.recentCollapses.push(now);
+    const busy = this.recentCollapses.length;
+    if (this.physics && cause !== "bulldoze" && busy <= 14) {
+      const chunks = chunkBuilding(bounds, id * 7919 + 13, busy > 4 ? 5 : undefined);
       const colors = [entry.tint.clone().lerp(WHITE, 0.15), new THREE.Color(0x6a6d72), new THREE.Color(0xb9b4aa)];
       this.physics.spawnChunks(chunks, colors, entry.cx, entry.cy, entry.cz, cause === "meteor" ? 6 : cause === "tornado" ? 4 : 1.6);
     } else if (cause === "bulldoze") {
@@ -455,6 +460,8 @@ export class CityView {
       p.burst(PK.dust, entry.cx, entry.cy + 0.2, entry.cz, 25, 2, 1.0, 1.8, 0.2);
     }
   }
+
+  private recentCollapses: number[] = [];
 
   private onPop(e: BuildingEntry) {
     const n = e.info.size * 10;
@@ -660,7 +667,7 @@ export class CityView {
             vIcon = aIcon;
             vec3 p = position; p.y += sin(uTime * 2.5 + position.x * 0.7) * 0.12;
             vec4 mv = modelViewMatrix * vec4(p, 1.0);
-            gl_PointSize = clamp(600.0 / -mv.z, 14.0, 34.0);
+            gl_PointSize = clamp(500.0 / -mv.z, 10.0, 24.0);
             gl_Position = projectionMatrix * mv;
           }`,
         fragmentShader: /* glsl */ `
@@ -828,7 +835,7 @@ export class CityView {
     }
     const env = this.probe.update(dt);
     if (env && this.scene.environment !== env) this.scene.environment = env;
-    this.scene.environmentIntensity = dl.envIntensity * 0.6;
+    this.scene.environmentIntensity = dl.envIntensity * 0.35;
     // fog: distance-relative, thicker with weather
     const fog = this.scene.fog as THREE.Fog;
     fog.color.copy(dl.fogColor).lerp(grey, overcast * 0.6);
@@ -850,9 +857,9 @@ export class CityView {
     const g = this.post.grade;
     g.set("uTime", this.time);
     g.set("uHaze", w.cur.heat);
-    g.set("uSat", 1.12 - overcast * 0.25 + w.cur.heat * 0.1);
+    g.set("uSat", 1.02 - overcast * 0.25 + w.cur.heat * 0.1);
     g.u("uFlash").value.setRGB(1, 0.92, 0.8);
-    g.set("uFlashAmt", Math.max(w.flash * 0.35, (this.disasters?.flash ?? 0) * 0.8));
+    g.set("uFlashAmt", Math.max(w.flash * 0.3, (this.disasters?.flash ?? 0) * 0.5));
     (g.u("uTint").value as THREE.Color).setRGB(1.08, 0.97, 0.85);
     g.set("uTintAmt", w.cur.heat * 0.5 + dl.golden * 0.15);
     // layers
@@ -906,8 +913,8 @@ export class CityView {
         }
         p.emit(PK.smoke, e.cx, top + 0.3, e.cz, 0, 1.6, 0, 1.4, 4.5);
         if (Math.random() < 0.3) p.emit(PK.ember, e.cx, top, e.cz, (Math.random() - 0.5) * 2, 2 + Math.random() * 2, (Math.random() - 0.5) * 2, 0.15, 2);
-      } else if (i.damage > 0.3 && Math.random() < step * 6 * i.damage) {
-        p.emit(PK.smoke, e.cx + (Math.random() - 0.5), top, e.cz + (Math.random() - 0.5), 0, 0.8, 0, 0.9, 3.5);
+      } else if (i.damage > 0.3 && Math.random() < step * 1.2 * i.damage) {
+        p.emit(PK.smoke, e.cx + (Math.random() - 0.5), top, e.cz + (Math.random() - 0.5), 0, 0.8, 0, 0.6, 3);
       }
       if (e.recipe.emitters.length && i.powered !== false && !i.abandoned && i.damage < 0.5) {
         for (const em of e.recipe.emitters) {
@@ -967,7 +974,9 @@ export class CityView {
   }
 
   /** dev harness: render immediately */
-  debugHour(h: number) {
+  debugHour(h: number | null) {
+    this.hourOverride = h;
+    if (h === null) return;
     this.hour = h;
     this.targetHour = h;
     this.lastEnvHour = -10;

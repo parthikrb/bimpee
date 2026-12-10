@@ -22,7 +22,7 @@ export class Water {
     this.heightTex = makeHeightTexture(field);
     this.floods = Array.from({ length: MAX_FLOODS }, () => new THREE.Vector4(0, 0, 1, 0));
     const deep = color.clone().multiplyScalar(0.38).lerp(new THREE.Color("#06243f"), 0.25);
-    const shallow = color.clone().lerp(new THREE.Color("#bff6ff"), 0.35);
+    const shallow = color.clone().lerp(new THREE.Color("#bff6ff"), 0.18);
     this.uniforms = THREE.UniformsUtils.merge([
       THREE.UniformsLib.fog,
       {
@@ -65,7 +65,7 @@ export class Water {
             vec4 f = uFloods[i];
             if (f.w <= 0.0) continue;
             float d = length(p.xz - f.xy);
-            rise = max(rise, f.w * (1.0 - smoothstep(f.z * 0.55, f.z, d)));
+            rise = max(rise, max(0.0, f.w - uWaterY) * (1.0 - smoothstep(f.z * 0.85, f.z * 1.05, d)));
           }
           vFlood = rise;
           p.y = uWaterY + rise + sin(p.x * 0.9 + uTime * 1.3) * 0.015 + cos(p.z * 0.7 + uTime * 1.1) * 0.015;
@@ -110,12 +110,12 @@ export class Water {
           float dt = smoothstep(0.0, 1.4, depth);
           vec3 col = mix(uShallow, uDeep, dt);
           // flood water is muddy
-          col = mix(col, vec3(0.42, 0.36, 0.26), clamp(vFlood * 1.5, 0.0, 0.7));
+          col = mix(col, vec3(0.30, 0.34, 0.28), clamp(vFlood * 2.0, 0.0, 0.45));
           col *= (0.45 + 0.55 * uLight);
-          col = mix(col, uSky, fres * 0.55);
+          col = mix(col, uSky * uLight, fres * 0.5);
           // foam at the shoreline
           float foamN = vn(p * 3.0 + vec2(t * 0.4, -t * 0.3));
-          float foam = (1.0 - smoothstep(0.0, 0.16 + foamN * 0.1, depth)) * (0.65 + 0.35 * sin(t * 2.0 + foamN * 6.0));
+          float foam = (1.0 - smoothstep(0.0, 0.16 + foamN * 0.1, depth)) * (0.65 + 0.35 * sin(t * 2.0 + foamN * 6.0)) * (1.0 - smoothstep(0.0, 0.04, vFlood));
           col = mix(col, vec3(1.0), clamp(foam, 0.0, 1.0) * 0.85 * (1.0 - uNight * 0.6));
           // glint
           vec3 rd = reflect(-v, n);
@@ -143,9 +143,9 @@ export class Water {
     this.uniforms.uWaterY!.value = field.waterY;
   }
 
-  /** floods in world units: (x, z, radius, rise) */
-  setFlood(i: number, x: number, z: number, radius: number, rise: number) {
-    if (i < MAX_FLOODS) this.floods[i]!.set(x, z, radius, rise);
+  /** floods in world units: (x, z, radius, absolute water surface y) */
+  setFlood(i: number, x: number, z: number, radius: number, surfaceY: number) {
+    if (i < MAX_FLOODS) this.floods[i]!.set(x, z, radius, surfaceY);
   }
 
   clearFloods() {

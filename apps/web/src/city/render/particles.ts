@@ -25,7 +25,7 @@ interface Look {
 
 const LOOKS: Look[] = [
   { additive: true, c0: [1.0, 0.82, 0.35, 1], c1: [0.9, 0.18, 0.04, 0], grow: 0.4, rise: 2.2, drag: 1.5, gravity: 0 },
-  { additive: false, c0: [0.32, 0.3, 0.3, 0.55], c1: [0.55, 0.53, 0.52, 0], grow: 2.4, rise: 1.0, drag: 0.8, gravity: 0 },
+  { additive: false, c0: [0.28, 0.27, 0.27, 0.42], c1: [0.5, 0.49, 0.48, 0], grow: 2.2, rise: 1.0, drag: 0.8, gravity: 0 },
   { additive: false, c0: [0.62, 0.55, 0.45, 0.6], c1: [0.7, 0.65, 0.58, 0], grow: 2.0, rise: 0.3, drag: 2.2, gravity: 0 },
   { additive: true, c0: [1.0, 0.9, 0.6, 1], c1: [1.0, 0.35, 0.05, 0], grow: -0.5, rise: 0, drag: 0.4, gravity: 6 },
   { additive: false, c0: [0.95, 0.96, 1.0, 0.35], c1: [1.0, 1.0, 1.0, 0], grow: 2.0, rise: 1.2, drag: 0.9, gravity: 0 },

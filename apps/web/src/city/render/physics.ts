@@ -29,6 +29,8 @@ interface Body {
   oy: number;
   /** last placement */
   m: THREE.Matrix4;
+  /** visual scale (chunks drawn slightly smaller than their collider so piles read as rubble) */
+  vis: number;
 }
 
 const m4 = new THREE.Matrix4();
@@ -138,7 +140,7 @@ export class PhysicsFx {
       const color = colors[c.color % colors.length]!.clone().multiplyScalar(0.85 + Math.random() * 0.2);
       m4.compose(v3.set(c.x, c.y, c.z), q.identity(), s3.set(c.sx, c.sy, c.sz));
       const h = pool.add(m4, color);
-      this.bodies.push({ rb, pool, h, sx: c.sx, sy: c.sy, sz: c.sz, color, age: 0, still: 0, settledAt: -1, y0: 0, light: c.sx * c.sy * c.sz < 0.08, oy: 0, m: m4.clone() });
+      this.bodies.push({ rb, pool, h, sx: c.sx, sy: c.sy, sz: c.sz, color, age: 0, still: 0, settledAt: -1, y0: 0, light: c.sx * c.sy * c.sz < 0.08, oy: 0, m: m4.clone(), vis: 0.88 });
     }
   }
 
@@ -169,12 +171,12 @@ export class PhysicsFx {
     const pool = this.assets.pool(model, { key: "phys" });
     m4.compose(v3.set(x, y, z), q, s3.set(scale, scale, scale));
     const h = pool.add(m4, color);
-    this.bodies.push({ rb, pool, h, sx: scale, sy: scale, sz: scale, color: color ?? new THREE.Color(1, 1, 1), age: 0, still: 0, settledAt: -1, y0: 0, light: hx * hy * hz < 0.05, oy, m: m4.clone() });
+    this.bodies.push({ rb, pool, h, sx: scale, sy: scale, sz: scale, color: color ?? new THREE.Color(1, 1, 1), age: 0, still: 0, settledAt: -1, y0: 0, light: hx * hy * hz < 0.05, oy, m: m4.clone(), vis: 1 });
     return true;
   }
 
   /** tornado: swirl + lift bodies within radius (world units) */
-  vortex(cx: number, cz: number, radius: number, strength: number) {
+  vortex(cx: number, cz: number, radius: number, strength: number, cy0 = 0) {
     for (const b of this.bodies) {
       if (b.settledAt >= 0) continue;
       const p = b.rb.translation();
@@ -186,7 +188,7 @@ export class PhysicsFx {
       const tx = -dz / (d || 1);
       const tz = dx / (d || 1);
       b.rb.wakeUp();
-      b.rb.applyImpulse({ x: (tx * 1.2 - (dx / (d || 1)) * 0.35) * f * STEP * 30, y: (p.y < 9 ? 1.4 : -0.2) * f * STEP * 30, z: (tz * 1.2 - (dz / (d || 1)) * 0.35) * f * STEP * 30 }, true);
+      b.rb.applyImpulse({ x: (tx * 1.2 - (dx / (d || 1)) * 0.35) * f * STEP * 30, y: (p.y < cy0 + 5 ? 1.1 : -0.4) * f * STEP * 30, z: (tz * 1.2 - (dz / (d || 1)) * 0.35) * f * STEP * 30 }, true);
     }
   }
 
@@ -228,7 +230,7 @@ export class PhysicsFx {
         v3.set(p.x, p.y, p.z);
         // prop models are drawn from their origin; chunk boxes from the centre
         if (b.oy) v3.sub(s3.set(0, b.oy, 0).applyQuaternion(q));
-        m4.compose(v3, q, s3.set(b.sx, b.sy, b.sz));
+        m4.compose(v3, q, s3.set(b.sx * b.vis, b.sy * b.vis, b.sz * b.vis));
         b.pool.set(b.h, m4, b.color);
         b.m.copy(m4);
         if (p.y < -30 || b.still > 1.2 || b.age > 14) {

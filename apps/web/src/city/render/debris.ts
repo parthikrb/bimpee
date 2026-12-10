@@ -26,7 +26,7 @@ export interface ChunkBounds {
 /** how many chunks a building of this volume breaks into (6..20) */
 export function chunkCount(b: ChunkBounds): number {
   const v = Math.max(0, (b.maxX - b.minX) * (b.maxY - b.minY) * (b.maxZ - b.minZ));
-  return Math.max(6, Math.min(20, Math.round(6 + v * 0.9)));
+  return Math.max(6, Math.min(20, Math.round(12 + v * 1.5)));
 }
 
 /**

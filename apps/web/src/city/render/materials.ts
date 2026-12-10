@@ -181,6 +181,11 @@ export function createPackMaterial(map: THREE.Texture | null, world: WorldUnifor
         float sat = (mx - mn) / max(mx, 1e-3);
         float tintAmt = clamp(length(cityTint - vec3(1.0)) * 4.0, 0.0, 1.0);
         float rmask = smoothstep(0.12, 0.42, sat) * (1.0 - cityWin) * uRecolor * tintAmt;
+        #ifdef USE_MAP
+        // keep hydrants / signal reds (atlas cell 4,1) their own colour
+        vec2 ccell = floor(vMapUv * vec2(8.0, 4.0));
+        if (ccell == vec2(4.0, 1.0)) rmask = 0.0;
+        #endif
         float lum = dot(cbase, vec3(0.299, 0.587, 0.114));
         vec3 rec = cityTint * (0.18 + lum * 1.25);
         cbase = mix(cbase, rec, rmask);

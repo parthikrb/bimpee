@@ -10,6 +10,24 @@ import type { Water } from "./water";
 const PROPS = ["barrel", "crate_A_big", "crate_B_small", "trash_A", "box_A", "box_B", "bench", "dumpster", "pallet", "wheelbarrow"];
 const CARS = ["car_sedan", "car_hatchback", "car_stationwagon", "car_taxi", "car_police"];
 
+/** flood reference level (height units), as the sim: sea level when water is near, else the lowest tile */
+export function floodBase(field: HeightField, cx: number, cy: number, r: number): number {
+  let near = false;
+  let lowest = Infinity;
+  const x0 = Math.max(0, Math.floor(cx - r));
+  const x1 = Math.min(field.size - 1, Math.ceil(cx + r));
+  const y0 = Math.max(0, Math.floor(cy - r));
+  const y1 = Math.min(field.size - 1, Math.ceil(cy + r));
+  for (let y = y0; y <= y1; y++)
+    for (let x = x0; x <= x1; x++) {
+      if ((x + 0.5 - cx) ** 2 + (y + 0.5 - cy) ** 2 > r * r) continue;
+      const h = field.tileMean(x, y);
+      if (h < field.waterLevel) near = true;
+      if (h < lowest) lowest = h;
+    }
+  return near || lowest === Infinity ? field.waterLevel : lowest;
+}
+
 interface Meteor {
   id: number;
   mesh: THREE.Mesh;
@@ -75,11 +93,14 @@ export class DisasterFx {
       transparent: true,
       depthWrite: false,
       side: THREE.DoubleSide,
-      uniforms: { uTime: { value: 0 }, uColor: { value: new THREE.Color(0x8d8478) } },
+      uniforms: { uTime: { value: 0 }, uColor: { value: new THREE.Color(0x5a534a) } },
       vertexShader: /* glsl */ `
-        uniform float uTime; varying vec2 vUv; varying float vY;
+        uniform float uTime; varying vec2 vUv; varying float vY; varying float vRim;
         void main() {
           vUv = uv; vY = position.y;
+          vec3 wn = normalize(mat3(modelMatrix) * vec3(normal.x, 0.0, normal.z));
+          vec3 wp = (modelMatrix * vec4(position, 1.0)).xyz;
+          vRim = 1.0 - abs(dot(wn, normalize(cameraPosition - wp)));
           vec3 p = position;
           // sway: the funnel snakes as it rises
           p.x += sin(p.y * 3.0 + uTime * 2.0) * 0.12 * p.y;
@@ -87,7 +108,7 @@ export class DisasterFx {
           gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
         }`,
       fragmentShader: /* glsl */ `
-        uniform float uTime; uniform vec3 uColor; varying vec2 vUv; varying float vY;
+        uniform float uTime; uniform vec3 uColor; varying vec2 vUv; varying float vY; varying float vRim;
         float h(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5); }
         float n(vec2 p) { vec2 i = floor(p); vec2 f = fract(p); f = f*f*(3.0-2.0*f);
           return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }
@@ -95,9 +116,10 @@ export class DisasterFx {
           vec2 uv = vec2(vUv.x * 6.0 + uTime * 1.8 - vY * 1.5, vY * 3.0 - uTime * 0.6);
           float s = n(uv * 2.0) * 0.6 + n(uv * 5.0) * 0.4;
           float bands = smoothstep(0.35, 0.75, s);
-          float a = (0.25 + bands * 0.55) * smoothstep(0.0, 0.08, vY) * (1.0 - smoothstep(0.85, 1.0, vY) * 0.6);
+          float a = (0.55 + bands * 0.45) * smoothstep(0.0, 0.05, vY) * (1.0 - smoothstep(0.8, 1.0, vY) * 0.7);
           vec3 c = mix(uColor * 0.6, uColor * 1.25, bands);
-          gl_FragColor = vec4(c, a * 0.85);
+          c *= 0.75 + 0.5 * (1.0 - vRim);
+          gl_FragColor = vec4(c, clamp(a * (0.75 + vRim * 0.6), 0.0, 0.97));
           #include <colorspace_fragment>
         }`,
     });
@@ -114,10 +136,10 @@ export class DisasterFx {
     const wx = x * TILE;
     const wz = y * TILE;
     const gy = Math.max(field.worldY(x, y), field.waterY);
-    this.flash = 1;
+    this.flash = 0.6;
     this.rig.shake(1.3);
     this.flashLight.position.set(wx, gy + 3, wz);
-    this.flashLight.intensity = 400;
+    this.flashLight.intensity = 250;
     const ring = new THREE.Mesh(this.ringGeo, this.ringMat.clone());
     ring.position.set(wx, gy + 0.3, wz);
     this.group.add(ring);
@@ -223,7 +245,7 @@ export class DisasterFx {
         const life = Math.min(1, d.t / 1.5) * Math.min(1, (d.duration - d.t) / 1.5);
         const H = 26 * Math.max(0.05, life);
         t.funnel.position.set(t.x, gy - 0.2, t.z);
-        t.funnel.scale.set(r * 2.2, H, r * 2.2);
+        t.funnel.scale.set(r * 1.25, H, r * 1.25);
         t.funnel.rotation.y = time * 2.5;
         for (let i = 0; i < 5; i++) {
           const a = Math.random() * Math.PI * 2;
@@ -234,7 +256,7 @@ export class DisasterFx {
         this.cars.hide.push(d.x, d.y, d.radius * 0.8);
         const ph = this.physics;
         if (ph) {
-          ph.vortex(t.x, t.z, r * 1.4, 26);
+          ph.vortex(t.x, t.z, r * 1.2, 14, gy);
           t.spawnT -= dt;
           if (t.spawnT <= 0) {
             t.spawnT = 0.25;
@@ -251,7 +273,7 @@ export class DisasterFx {
           }
         }
       } else if (d.kind === "flood") {
-        if (floodIdx < 4) this.water.setFlood(floodIdx++, wx, wz, d.radius * TILE, Math.max(0, d.level) * HS);
+        if (floodIdx < 4) this.water.setFlood(floodIdx++, wx, wz, d.radius * TILE, (floodBase(field, d.x, d.y, d.radius) + Math.max(0, d.level)) * HS);
       } else if (d.kind === "earthquake") {
         quakeShake = Math.max(quakeShake, d.strength * (1 - d.t / d.duration));
         if (!this.quakes.has(d.id)) this.quakes.add(d.id);

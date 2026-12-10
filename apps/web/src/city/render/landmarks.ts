@@ -90,7 +90,8 @@ const BUILDERS: Record<Landmark["fallback"], Builder> = {
       group: g,
       animate(t, night) {
         beam.rotation.y = t * 0.9;
-        beamMat.opacity = 0.05 + night * 0.25;
+        beamMat.opacity = night * 0.07;
+        beam.visible = night > 0.2;
         (lantern.material as THREE.MeshStandardMaterial).emissiveIntensity = 1.5 + night * 3;
       },
     };

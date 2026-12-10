@@ -319,7 +319,7 @@ export function createTerrainMaterial(size: number, world: WorldUniforms, accent
       int zc = int(tt.r * 255.0 + 0.5);
       if (zc > 0 && onTop > 0.0) {
         vec3 zcol = zc == 1 ? uZoneRes : zc == 2 ? uZoneCom : uZoneInd;
-        diffuseColor.rgb = mix(diffuseColor.rgb, zcol, 0.28 + border * 0.45);
+        diffuseColor.rgb = mix(diffuseColor.rgb, zcol * 0.8, 0.07 + border * 0.32);
       }
       // rubble / scorch
       if (tt.b > 0.5 && onTop > 0.0) diffuseColor.rgb *= 0.55;

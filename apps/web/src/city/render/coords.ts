@@ -98,8 +98,12 @@ export class HeightField {
     return this.waterLevel * HS - WATER_SINK;
   }
 
+  /** highest drawn ground (natural or flattened), height units */
   maxHeight(): number {
-    return this.maxH;
+    let m = this.maxH;
+    const f = this.flat;
+    for (let i = 0; i < f.length; i++) if (f[i]! > m) m = f[i]!;
+    return m;
   }
 }
 

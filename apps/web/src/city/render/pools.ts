@@ -119,7 +119,7 @@ export class CityAssets {
         }
         const mat = createPackMaterial(tex, this.world, {
           windowRect: win,
-          recolor: name === "citybits" ? 0.75 : name === "spacebits" ? 0.35 : 0,
+          recolor: name === "citybits" ? 0.5 : name === "spacebits" ? 0.2 : 0,
           sway: name === "medieval",
           roughness: name === "spacebits" ? 0.6 : 0.8,
           metalness: name === "spacebits" ? 0.15 : 0,
