@@ -1,0 +1,2740 @@
+{
+ "version": 1,
+ "tile": 2,
+ "packs": {
+  "citybits": {
+   "title": "KayKit City Builder Bits 1.0",
+   "atlas": "/assets/city/citybits/atlas.png",
+   "grid": [
+    8,
+    4
+   ],
+   "emissiveCells": [
+    [
+     0,
+     3
+    ],
+    [
+     1,
+     3
+    ]
+   ],
+   "license": "CC0-1.0"
+  },
+  "spacebits": {
+   "title": "KayKit Space Base Bits 1.0",
+   "atlas": "/assets/city/spacebits/atlas.png",
+   "grid": [
+    8,
+    4
+   ],
+   "emissiveCells": [],
+   "license": "CC0-1.0"
+  },
+  "medieval": {
+   "title": "KayKit Medieval Hexagon Pack 1.0",
+   "atlas": "/assets/city/medieval/atlas.png",
+   "grid": [
+    8,
+    4
+   ],
+   "emissiveCells": [],
+   "license": "CC0-1.0"
+  }
+ },
+ "models": {
+  "building_A": {
+   "url": "/assets/city/citybits/building_A.glb",
+   "pack": "citybits",
+   "category": "building",
+   "footprint": 1,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -1,
+     0,
+     -1
+    ],
+    "max": [
+     1,
+     1.65,
+     1
+    ]
+   },
+   "tris": 828,
+   "bytes": 11292
+  },
+  "building_B": {
+   "url": "/assets/city/citybits/building_B.glb",
+   "pack": "citybits",
+   "category": "building",
+   "footprint": 1,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -1,
+     0,
+     -1
+    ],
+    "max": [
+     1,
+     1.65,
+     1
+    ]
+   },
+   "tris": 1082,
+   "bytes": 14332
+  },
+  "building_C": {
+   "url": "/assets/city/citybits/building_C.glb",
+   "pack": "citybits",
+   "category": "building",
+   "footprint": 1,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -1,
+     0,
+     -1
+    ],
+    "max": [
+     1,
+     2.977,
+     1
+    ]
+   },
+   "tris": 1020,
+   "bytes": 13512
+  },
+  "building_D": {
+   "url": "/assets/city/citybits/building_D.glb",
+   "pack": "citybits",
+   "category": "building",
+   "footprint": 1,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -1,
+     0,
+     -1
+    ],
+    "max": [
+     1,
+     2.97,
+     1.02
+    ]
+   },
+   "tris": 1118,
+   "bytes": 14784
+  },
+  "building_E": {
+   "url": "/assets/city/citybits/building_E.glb",
+   "pack": "citybits",
+   "category": "building",
+   "footprint": 1,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -1.003,
+     0,
+     -1
+    ],
+    "max": [
+     1.003,
+     2.35,
+     1
+    ]
+   },
+   "tris": 1356,
+   "bytes": 17720
+  },
+  "building_F": {
+   "url": "/assets/city/citybits/building_F.glb",
+   "pack": "citybits",
+   "category": "building",
+   "footprint": 1,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -1.003,
+     0,
+     -1
+    ],
+    "max": [
+     1.003,
+     2.35,
+     1
+    ]
+   },
+   "tris": 1389,
+   "bytes": 17688
+  },
+  "building_G": {
+   "url": "/assets/city/citybits/building_G.glb",
+   "pack": "citybits",
+   "category": "building",
+   "footprint": 1,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -1.003,
+     0,
+     -1
+    ],
+    "max": [
+     1.003,
+     2.976,
+     1
+    ]
+   },
+   "tris": 1711,
+   "bytes": 21932
+  },
+  "building_H": {
+   "url": "/assets/city/citybits/building_H.glb",
+   "pack": "citybits",
+   "category": "building",
+   "footprint": 1,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -1.003,
+     0,
+     -1
+    ],
+    "max": [
+     1.003,
+     3.05,
+     1
+    ]
+   },
+   "tris": 1885,
+   "bytes": 24152
+  },
+  "road_straight": {
+   "url": "/assets/city/citybits/road_straight.glb",
+   "pack": "citybits",
+   "category": "road",
+   "footprint": 1,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -1,
+     0,
+     -1
+    ],
+    "max": [
+     1,
+     0.1,
+     1
+    ]
+   },
+   "tris": 58,
+   "bytes": 2308
+  },
+  "road_straight_crossing": {
+   "url": "/assets/city/citybits/road_straight_crossing.glb",
+   "pack": "citybits",
+   "category": "road",
+   "footprint": 1,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -1,
+     0,
+     -1
+    ],
+    "max": [
+     1,
+     0.1,
+     1
+    ]
+   },
+   "tris": 64,
+   "bytes": 2368
+  },
+  "road_corner": {
+   "url": "/assets/city/citybits/road_corner.glb",
+   "pack": "citybits",
+   "category": "road",
+   "footprint": 1,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -1,
+     0,
+     -1
+    ],
+    "max": [
+     1,
+     0.1,
+     1
+    ]
+   },
+   "tris": 152,
+   "bytes": 3004
+  },
+  "road_corner_curved": {
+   "url": "/assets/city/citybits/road_corner_curved.glb",
+   "pack": "citybits",
+   "category": "road",
+   "footprint": 1,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -1,
+     0,
+     -1
+    ],
+    "max": [
+     1,
+     0.1,
+     1
+    ]
+   },
+   "tris": 172,
+   "bytes": 3156
+  },
+  "road_tsplit": {
+   "url": "/assets/city/citybits/road_tsplit.glb",
+   "pack": "citybits",
+   "category": "road",
+   "footprint": 1,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -1,
+     0,
+     -1
+    ],
+    "max": [
+     1,
+     0.1,
+     1
+    ]
+   },
+   "tris": 138,
+   "bytes": 2916
+  },
+  "road_junction": {
+   "url": "/assets/city/citybits/road_junction.glb",
+   "pack": "citybits",
+   "category": "road",
+   "footprint": 1,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -1,
+     0,
+     -1
+    ],
+    "max": [
+     1,
+     0.1,
+     1
+    ]
+   },
+   "tris": 170,
+   "bytes": 3168
+  },
+  "base": {
+   "url": "/assets/city/citybits/base.glb",
+   "pack": "citybits",
+   "category": "ground",
+   "footprint": 1,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -1,
+     0,
+     -1
+    ],
+    "max": [
+     1,
+     0.1,
+     1
+    ]
+   },
+   "tris": 60,
+   "bytes": 2176
+  },
+  "car_sedan": {
+   "url": "/assets/city/citybits/car_sedan.glb",
+   "pack": "citybits",
+   "category": "car",
+   "footprint": 1,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.209,
+     -0.061,
+     -0.472
+    ],
+    "max": [
+     0.209,
+     0.308,
+     0.466
+    ]
+   },
+   "tris": 1078,
+   "bytes": 15832
+  },
+  "car_hatchback": {
+   "url": "/assets/city/citybits/car_hatchback.glb",
+   "pack": "citybits",
+   "category": "car",
+   "footprint": 1,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.209,
+     -0.061,
+     -0.395
+    ],
+    "max": [
+     0.209,
+     0.308,
+     0.411
+    ]
+   },
+   "tris": 1050,
+   "bytes": 15428
+  },
+  "car_stationwagon": {
+   "url": "/assets/city/citybits/car_stationwagon.glb",
+   "pack": "citybits",
+   "category": "car",
+   "footprint": 1,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.209,
+     -0.061,
+     -0.472
+    ],
+    "max": [
+     0.209,
+     0.308,
+     0.466
+    ]
+   },
+   "tris": 1090,
+   "bytes": 16024
+  },
+  "car_taxi": {
+   "url": "/assets/city/citybits/car_taxi.glb",
+   "pack": "citybits",
+   "category": "car",
+   "footprint": 1,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.209,
+     -0.061,
+     -0.472
+    ],
+    "max": [
+     0.209,
+     0.373,
+     0.466
+    ]
+   },
+   "tris": 1112,
+   "bytes": 16364
+  },
+  "car_police": {
+   "url": "/assets/city/citybits/car_police.glb",
+   "pack": "citybits",
+   "category": "car",
+   "footprint": 1,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.209,
+     -0.061,
+     -0.472
+    ],
+    "max": [
+     0.209,
+     0.352,
+     0.466
+    ]
+   },
+   "tris": 1172,
+   "bytes": 16740
+  },
+  "spacetruck": {
+   "url": "/assets/city/spacebits/spacetruck.glb",
+   "pack": "spacebits",
+   "category": "car",
+   "footprint": 1,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.245,
+     -0.078,
+     -0.446
+    ],
+    "max": [
+     0.245,
+     0.488,
+     0.448
+    ]
+   },
+   "tris": 974,
+   "bytes": 14756
+  },
+  "streetlight": {
+   "url": "/assets/city/citybits/streetlight.glb",
+   "pack": "citybits",
+   "category": "prop",
+   "footprint": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.239,
+     0,
+     -0.035
+    ],
+    "max": [
+     0.03,
+     0.96,
+     0.035
+    ]
+   },
+   "tris": 176,
+   "bytes": 3952
+  },
+  "trafficlight_A": {
+   "url": "/assets/city/citybits/trafficlight_A.glb",
+   "pack": "citybits",
+   "category": "prop",
+   "footprint": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.135,
+     0,
+     -0.04
+    ],
+    "max": [
+     0.04,
+     0.729,
+     0.111
+    ]
+   },
+   "tris": 508,
+   "bytes": 8244
+  },
+  "trafficlight_B": {
+   "url": "/assets/city/citybits/trafficlight_B.glb",
+   "pack": "citybits",
+   "category": "prop",
+   "footprint": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.239,
+     0,
+     -0.04
+    ],
+    "max": [
+     0.04,
+     0.96,
+     0.111
+    ]
+   },
+   "tris": 636,
+   "bytes": 9524
+  },
+  "trafficlight_C": {
+   "url": "/assets/city/citybits/trafficlight_C.glb",
+   "pack": "citybits",
+   "category": "prop",
+   "footprint": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.764,
+     0,
+     -0.137
+    ],
+    "max": [
+     0.034,
+     0.969,
+     0.135
+    ]
+   },
+   "tris": 444,
+   "bytes": 7040
+  },
+  "bench": {
+   "url": "/assets/city/citybits/bench.glb",
+   "pack": "citybits",
+   "category": "prop",
+   "footprint": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.2,
+     0,
+     -0.075
+    ],
+    "max": [
+     0.2,
+     0.1,
+     0.075
+    ]
+   },
+   "tris": 44,
+   "bytes": 2392
+  },
+  "firehydrant": {
+   "url": "/assets/city/citybits/firehydrant.glb",
+   "pack": "citybits",
+   "category": "prop",
+   "footprint": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.068,
+     0,
+     -0.065
+    ],
+    "max": [
+     0.068,
+     0.225,
+     0.066
+    ]
+   },
+   "tris": 180,
+   "bytes": 3760
+  },
+  "dumpster": {
+   "url": "/assets/city/citybits/dumpster.glb",
+   "pack": "citybits",
+   "category": "prop",
+   "footprint": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.283,
+     0,
+     -0.176
+    ],
+    "max": [
+     0.283,
+     0.317,
+     0.176
+    ]
+   },
+   "tris": 126,
+   "bytes": 3744
+  },
+  "trash_A": {
+   "url": "/assets/city/citybits/trash_A.glb",
+   "pack": "citybits",
+   "category": "prop",
+   "footprint": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.06,
+     0,
+     -0.067
+    ],
+    "max": [
+     0.067,
+     0.052,
+     0.067
+    ]
+   },
+   "tris": 18,
+   "bytes": 2064
+  },
+  "trash_B": {
+   "url": "/assets/city/citybits/trash_B.glb",
+   "pack": "citybits",
+   "category": "prop",
+   "footprint": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.027,
+     0,
+     -0.032
+    ],
+    "max": [
+     0.042,
+     0.04,
+     0.038
+    ]
+   },
+   "tris": 18,
+   "bytes": 2072
+  },
+  "bush": {
+   "url": "/assets/city/citybits/bush.glb",
+   "pack": "citybits",
+   "category": "nature",
+   "footprint": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.089,
+     0,
+     -0.1
+    ],
+    "max": [
+     0.1,
+     0.381,
+     0.1
+    ]
+   },
+   "tris": 72,
+   "bytes": 2752
+  },
+  "box_A": {
+   "url": "/assets/city/citybits/box_A.glb",
+   "pack": "citybits",
+   "category": "prop",
+   "footprint": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.1,
+     0,
+     -0.1
+    ],
+    "max": [
+     0.1,
+     0.176,
+     0.103
+    ]
+   },
+   "tris": 32,
+   "bytes": 2180
+  },
+  "box_B": {
+   "url": "/assets/city/citybits/box_B.glb",
+   "pack": "citybits",
+   "category": "prop",
+   "footprint": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.076,
+     0,
+     -0.076
+    ],
+    "max": [
+     0.076,
+     0.17,
+     0.078
+    ]
+   },
+   "tris": 20,
+   "bytes": 2132
+  },
+  "watertower": {
+   "url": "/assets/city/citybits/watertower.glb",
+   "pack": "citybits",
+   "category": "utility",
+   "footprint": 1,
+   "scale": 2.2,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.249,
+     0,
+     -0.249
+    ],
+    "max": [
+     0.249,
+     0.67,
+     0.249
+    ]
+   },
+   "tris": 146,
+   "bytes": 3784
+  },
+  "windturbine_tall_fan": {
+   "url": "/assets/city/spacebits/windturbine_tall_fan.glb",
+   "pack": "spacebits",
+   "category": "part",
+   "footprint": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "partOf": "windturbine_tall",
+   "bounds": {
+    "min": [
+     -0.833,
+     -0.492,
+     -0.555
+    ],
+    "max": [
+     0.833,
+     0.95,
+     0.445
+    ]
+   },
+   "tris": 444,
+   "bytes": 6320
+  },
+  "windturbine_tall": {
+   "url": "/assets/city/spacebits/windturbine_tall.glb",
+   "pack": "spacebits",
+   "category": "power",
+   "footprint": 1,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "parts": {
+    "windturbine_tall_fan": {
+     "pivot": [
+      0,
+      2.05,
+      0
+     ]
+    }
+   },
+   "bounds": {
+    "min": [
+     -0.34,
+     0,
+     -0.34
+    ],
+    "max": [
+     0.34,
+     1.723,
+     0.34
+    ]
+   },
+   "tris": 188,
+   "bytes": 4284
+  },
+  "windturbine_low_fan": {
+   "url": "/assets/city/spacebits/windturbine_low_fan.glb",
+   "pack": "spacebits",
+   "category": "part",
+   "footprint": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "partOf": "windturbine_low",
+   "bounds": {
+    "min": [
+     -0.498,
+     -0.575,
+     -0.645
+    ],
+    "max": [
+     0.498,
+     0.575,
+     0.645
+    ]
+   },
+   "tris": 572,
+   "bytes": 7216
+  },
+  "windturbine_low": {
+   "url": "/assets/city/spacebits/windturbine_low.glb",
+   "pack": "spacebits",
+   "category": "power",
+   "footprint": 1,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "parts": {
+    "windturbine_low_fan": {
+     "pivot": [
+      0,
+      0.89,
+      0
+     ]
+    }
+   },
+   "bounds": {
+    "min": [
+     -0.572,
+     0,
+     -0.572
+    ],
+    "max": [
+     0.572,
+     0.5,
+     0.572
+    ]
+   },
+   "tris": 254,
+   "bytes": 6436
+  },
+  "solarpanel": {
+   "url": "/assets/city/spacebits/solarpanel.glb",
+   "pack": "spacebits",
+   "category": "power",
+   "footprint": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.45,
+     0,
+     -0.225
+    ],
+    "max": [
+     0.45,
+     0.371,
+     0.225
+    ]
+   },
+   "tris": 118,
+   "bytes": 3120
+  },
+  "roofmodule_solarpanels": {
+   "url": "/assets/city/spacebits/roofmodule_solarpanels.glb",
+   "pack": "spacebits",
+   "category": "power",
+   "footprint": 1,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.698,
+     -0.1,
+     -0.698
+    ],
+    "max": [
+     0.698,
+     0.471,
+     0.698
+    ]
+   },
+   "tris": 284,
+   "bytes": 4932
+  },
+  "structure_low": {
+   "url": "/assets/city/spacebits/structure_low.glb",
+   "pack": "spacebits",
+   "category": "industry",
+   "footprint": 1,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.875,
+     0,
+     -0.875
+    ],
+    "max": [
+     0.875,
+     1,
+     0.875
+    ]
+   },
+   "tris": 422,
+   "bytes": 8028
+  },
+  "structure_tall": {
+   "url": "/assets/city/spacebits/structure_tall.glb",
+   "pack": "spacebits",
+   "category": "industry",
+   "footprint": 1,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.875,
+     0,
+     -0.875
+    ],
+    "max": [
+     0.875,
+     2,
+     0.875
+    ]
+   },
+   "tris": 670,
+   "bytes": 11808
+  },
+  "drill_structure": {
+   "url": "/assets/city/spacebits/drill_structure.glb",
+   "pack": "spacebits",
+   "category": "industry",
+   "footprint": 1,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.875,
+     0,
+     -0.875
+    ],
+    "max": [
+     0.875,
+     2,
+     0.875
+    ]
+   },
+   "tris": 1198,
+   "bytes": 19208
+  },
+  "cargodepot_A": {
+   "url": "/assets/city/spacebits/cargodepot_A.glb",
+   "pack": "spacebits",
+   "category": "industry",
+   "footprint": 1,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -1.072,
+     0,
+     -1.072
+    ],
+    "max": [
+     1,
+     1.12,
+     1.01
+    ]
+   },
+   "tris": 924,
+   "bytes": 11576
+  },
+  "cargodepot_B": {
+   "url": "/assets/city/spacebits/cargodepot_B.glb",
+   "pack": "spacebits",
+   "category": "industry",
+   "footprint": 1,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -1.072,
+     0,
+     -1.106
+    ],
+    "max": [
+     1.01,
+     1.02,
+     1.072
+    ]
+   },
+   "tris": 966,
+   "bytes": 12724
+  },
+  "cargodepot_C": {
+   "url": "/assets/city/spacebits/cargodepot_C.glb",
+   "pack": "spacebits",
+   "category": "industry",
+   "footprint": 1,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -1.063,
+     0,
+     -1
+    ],
+    "max": [
+     1.01,
+     1.021,
+     1.095
+    ]
+   },
+   "tris": 1310,
+   "bytes": 14084
+  },
+  "basemodule_A": {
+   "url": "/assets/city/spacebits/basemodule_A.glb",
+   "pack": "spacebits",
+   "category": "industry",
+   "footprint": 1,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -1.176,
+     0,
+     -1
+    ],
+    "max": [
+     1.072,
+     1,
+     1.176
+    ]
+   },
+   "tris": 586,
+   "bytes": 9916
+  },
+  "basemodule_B": {
+   "url": "/assets/city/spacebits/basemodule_B.glb",
+   "pack": "spacebits",
+   "category": "industry",
+   "footprint": 1,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -1.04,
+     0,
+     -1.111
+    ],
+    "max": [
+     1.04,
+     1,
+     1.206
+    ]
+   },
+   "tris": 620,
+   "bytes": 10844
+  },
+  "basemodule_C": {
+   "url": "/assets/city/spacebits/basemodule_C.glb",
+   "pack": "spacebits",
+   "category": "industry",
+   "footprint": 1,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -1,
+     0,
+     -1
+    ],
+    "max": [
+     1,
+     1,
+     1.206
+    ]
+   },
+   "tris": 644,
+   "bytes": 11296
+  },
+  "basemodule_E": {
+   "url": "/assets/city/spacebits/basemodule_E.glb",
+   "pack": "spacebits",
+   "category": "industry",
+   "footprint": 1,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -1.111,
+     0,
+     -1.072
+    ],
+    "max": [
+     1.111,
+     1.65,
+     1.206
+    ]
+   },
+   "tris": 732,
+   "bytes": 11884
+  },
+  "basemodule_garage": {
+   "url": "/assets/city/spacebits/basemodule_garage.glb",
+   "pack": "spacebits",
+   "category": "industry",
+   "footprint": 1,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -1,
+     0,
+     -1.096
+    ],
+    "max": [
+     1,
+     1,
+     1.278
+    ]
+   },
+   "tris": 770,
+   "bytes": 13492
+  },
+  "containers_A": {
+   "url": "/assets/city/spacebits/containers_A.glb",
+   "pack": "spacebits",
+   "category": "prop",
+   "footprint": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.25,
+     -0.002,
+     -0.25
+    ],
+    "max": [
+     0.25,
+     0.198,
+     0.25
+    ]
+   },
+   "tris": 280,
+   "bytes": 4884
+  },
+  "containers_B": {
+   "url": "/assets/city/spacebits/containers_B.glb",
+   "pack": "spacebits",
+   "category": "prop",
+   "footprint": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.25,
+     -0.002,
+     -0.25
+    ],
+    "max": [
+     0.25,
+     0.198,
+     0.25
+    ]
+   },
+   "tris": 280,
+   "bytes": 4884
+  },
+  "containers_C": {
+   "url": "/assets/city/spacebits/containers_C.glb",
+   "pack": "spacebits",
+   "category": "prop",
+   "footprint": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.25,
+     -0.002,
+     -0.25
+    ],
+    "max": [
+     0.25,
+     0.198,
+     0.25
+    ]
+   },
+   "tris": 280,
+   "bytes": 4884
+  },
+  "containers_D": {
+   "url": "/assets/city/spacebits/containers_D.glb",
+   "pack": "spacebits",
+   "category": "prop",
+   "footprint": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.25,
+     -0.002,
+     -0.25
+    ],
+    "max": [
+     0.25,
+     0.198,
+     0.25
+    ]
+   },
+   "tris": 280,
+   "bytes": 4884
+  },
+  "cargo_A_stacked": {
+   "url": "/assets/city/spacebits/cargo_A_stacked.glb",
+   "pack": "spacebits",
+   "category": "prop",
+   "footprint": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.51,
+     -0.01,
+     -0.51
+    ],
+    "max": [
+     0.51,
+     1.01,
+     0.51
+    ]
+   },
+   "tris": 488,
+   "bytes": 6396
+  },
+  "cargo_B_packed": {
+   "url": "/assets/city/spacebits/cargo_B_packed.glb",
+   "pack": "spacebits",
+   "category": "prop",
+   "footprint": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.26,
+     -0.01,
+     -0.26
+    ],
+    "max": [
+     0.26,
+     0.52,
+     0.26
+    ]
+   },
+   "tris": 176,
+   "bytes": 3268
+  },
+  "lights": {
+   "url": "/assets/city/spacebits/lights.glb",
+   "pack": "spacebits",
+   "category": "prop",
+   "footprint": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.34,
+     0,
+     -0.34
+    ],
+    "max": [
+     0.34,
+     0.998,
+     0.34
+    ]
+   },
+   "tris": 356,
+   "bytes": 7108
+  },
+  "landingpad_small": {
+   "url": "/assets/city/spacebits/landingpad_small.glb",
+   "pack": "spacebits",
+   "category": "industry",
+   "footprint": 1,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.95,
+     0,
+     -0.95
+    ],
+    "max": [
+     0.95,
+     0.5,
+     0.95
+    ]
+   },
+   "tris": 454,
+   "bytes": 6828
+  },
+  "rocks_A": {
+   "url": "/assets/city/spacebits/rocks_A.glb",
+   "pack": "spacebits",
+   "category": "nature",
+   "footprint": 1,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.79,
+     0,
+     -0.822
+    ],
+    "max": [
+     0.524,
+     0.354,
+     0.821
+    ]
+   },
+   "tris": 88,
+   "bytes": 3272
+  },
+  "rocks_B": {
+   "url": "/assets/city/spacebits/rocks_B.glb",
+   "pack": "spacebits",
+   "category": "nature",
+   "footprint": 1,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.95,
+     0,
+     -0.876
+    ],
+    "max": [
+     0.931,
+     1.067,
+     0.863
+    ]
+   },
+   "tris": 160,
+   "bytes": 4388
+  },
+  "rock_A": {
+   "url": "/assets/city/spacebits/rock_A.glb",
+   "pack": "spacebits",
+   "category": "nature",
+   "footprint": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.217,
+     0,
+     -0.25
+    ],
+    "max": [
+     0.317,
+     0.25,
+     0.25
+    ]
+   },
+   "tris": 30,
+   "bytes": 2288
+  },
+  "trees_A_small": {
+   "url": "/assets/city/medieval/trees_A_small.glb",
+   "pack": "medieval",
+   "category": "nature",
+   "footprint": 1,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.76,
+     -0.02,
+     -0.731
+    ],
+    "max": [
+     0.666,
+     1.088,
+     0.704
+    ]
+   },
+   "tris": 432,
+   "bytes": 9052
+  },
+  "trees_A_medium": {
+   "url": "/assets/city/medieval/trees_A_medium.glb",
+   "pack": "medieval",
+   "category": "nature",
+   "footprint": 1,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.861,
+     -0.02,
+     -0.873
+    ],
+    "max": [
+     0.89,
+     1.275,
+     0.941
+    ]
+   },
+   "tris": 480,
+   "bytes": 9732
+  },
+  "trees_A_large": {
+   "url": "/assets/city/medieval/trees_A_large.glb",
+   "pack": "medieval",
+   "category": "nature",
+   "footprint": 1,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.968,
+     -0.013,
+     -0.991
+    ],
+    "max": [
+     0.977,
+     0.913,
+     0.975
+    ]
+   },
+   "tris": 864,
+   "bytes": 15760
+  },
+  "trees_B_small": {
+   "url": "/assets/city/medieval/trees_B_small.glb",
+   "pack": "medieval",
+   "category": "nature",
+   "footprint": 1,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.693,
+     -0.006,
+     -0.503
+    ],
+    "max": [
+     0.636,
+     0.915,
+     0.635
+    ]
+   },
+   "tris": 660,
+   "bytes": 8264
+  },
+  "trees_B_medium": {
+   "url": "/assets/city/medieval/trees_B_medium.glb",
+   "pack": "medieval",
+   "category": "nature",
+   "footprint": 1,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.892,
+     -0.021,
+     -0.974
+    ],
+    "max": [
+     0.972,
+     1.153,
+     0.86
+    ]
+   },
+   "tris": 1100,
+   "bytes": 12580
+  },
+  "trees_B_large": {
+   "url": "/assets/city/medieval/trees_B_large.glb",
+   "pack": "medieval",
+   "category": "nature",
+   "footprint": 1,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.907,
+     -0.022,
+     -0.986
+    ],
+    "max": [
+     0.942,
+     1.153,
+     0.947
+    ]
+   },
+   "tris": 1540,
+   "bytes": 16756
+  },
+  "tree_single_A": {
+   "url": "/assets/city/medieval/tree_single_A.glb",
+   "pack": "medieval",
+   "category": "nature",
+   "footprint": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.288,
+     -0.103,
+     -0.302
+    ],
+    "max": [
+     0.286,
+     1.094,
+     0.245
+    ]
+   },
+   "tris": 50,
+   "bytes": 2692
+  },
+  "tree_single_B": {
+   "url": "/assets/city/medieval/tree_single_B.glb",
+   "pack": "medieval",
+   "category": "nature",
+   "footprint": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.342,
+     -0.1,
+     -0.36
+    ],
+    "max": [
+     0.342,
+     1.113,
+     0.36
+    ]
+   },
+   "tris": 220,
+   "bytes": 3968
+  },
+  "rock_single_A": {
+   "url": "/assets/city/medieval/rock_single_A.glb",
+   "pack": "medieval",
+   "category": "nature",
+   "footprint": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.149,
+     0,
+     -0.157
+    ],
+    "max": [
+     0.149,
+     0.069,
+     0.127
+    ]
+   },
+   "tris": 18,
+   "bytes": 2156
+  },
+  "rock_single_B": {
+   "url": "/assets/city/medieval/rock_single_B.glb",
+   "pack": "medieval",
+   "category": "nature",
+   "footprint": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.142,
+     0,
+     -0.128
+    ],
+    "max": [
+     0.145,
+     0.135,
+     0.122
+    ]
+   },
+   "tris": 26,
+   "bytes": 2332
+  },
+  "rock_single_C": {
+   "url": "/assets/city/medieval/rock_single_C.glb",
+   "pack": "medieval",
+   "category": "nature",
+   "footprint": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.185,
+     0,
+     -0.182
+    ],
+    "max": [
+     0.159,
+     0.195,
+     0.162
+    ]
+   },
+   "tris": 40,
+   "bytes": 2464
+  },
+  "rock_single_D": {
+   "url": "/assets/city/medieval/rock_single_D.glb",
+   "pack": "medieval",
+   "category": "nature",
+   "footprint": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.142,
+     0,
+     -0.13
+    ],
+    "max": [
+     0.145,
+     0.163,
+     0.12
+    ]
+   },
+   "tris": 22,
+   "bytes": 2216
+  },
+  "rock_single_E": {
+   "url": "/assets/city/medieval/rock_single_E.glb",
+   "pack": "medieval",
+   "category": "nature",
+   "footprint": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.255,
+     0,
+     -0.185
+    ],
+    "max": [
+     0.233,
+     0.195,
+     0.163
+    ]
+   },
+   "tris": 71,
+   "bytes": 2964
+  },
+  "hill_single_A": {
+   "url": "/assets/city/medieval/hill_single_A.glb",
+   "pack": "medieval",
+   "category": "nature",
+   "footprint": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.519,
+     0,
+     -0.402
+    ],
+    "max": [
+     0.591,
+     0.307,
+     0.408
+    ]
+   },
+   "tris": 60,
+   "bytes": 2788
+  },
+  "cloud_big": {
+   "url": "/assets/city/medieval/cloud_big.glb",
+   "pack": "medieval",
+   "category": "sky",
+   "footprint": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -1.797,
+     -0.884,
+     -1.094
+    ],
+    "max": [
+     1.81,
+     1.062,
+     1.148
+    ]
+   },
+   "tris": 672,
+   "bytes": 6812
+  },
+  "cloud_small": {
+   "url": "/assets/city/medieval/cloud_small.glb",
+   "pack": "medieval",
+   "category": "sky",
+   "footprint": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -1.163,
+     -0.908,
+     -0.963
+    ],
+    "max": [
+     1.175,
+     0.932,
+     0.829
+    ]
+   },
+   "tris": 366,
+   "bytes": 4624
+  },
+  "waterplant_A": {
+   "url": "/assets/city/medieval/waterplant_A.glb",
+   "pack": "medieval",
+   "category": "nature",
+   "footprint": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.122,
+     -0.02,
+     -0.123
+    ],
+    "max": [
+     0.076,
+     0.113,
+     0.093
+    ]
+   },
+   "tris": 66,
+   "bytes": 2888
+  },
+  "waterplant_B": {
+   "url": "/assets/city/medieval/waterplant_B.glb",
+   "pack": "medieval",
+   "category": "nature",
+   "footprint": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.085,
+     -0.019,
+     -0.064
+    ],
+    "max": [
+     0.073,
+     0.235,
+     0.039
+    ]
+   },
+   "tris": 162,
+   "bytes": 3800
+  },
+  "waterlily_A": {
+   "url": "/assets/city/medieval/waterlily_A.glb",
+   "pack": "medieval",
+   "category": "nature",
+   "footprint": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.073,
+     0,
+     -0.073
+    ],
+    "max": [
+     0.073,
+     0.017,
+     0.072
+    ]
+   },
+   "tris": 68,
+   "bytes": 2616
+  },
+  "waterlily_B": {
+   "url": "/assets/city/medieval/waterlily_B.glb",
+   "pack": "medieval",
+   "category": "nature",
+   "footprint": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.106,
+     0,
+     -0.106
+    ],
+    "max": [
+     0.106,
+     0.017,
+     0.105
+    ]
+   },
+   "tris": 68,
+   "bytes": 2668
+  },
+  "windmill_fan": {
+   "url": "/assets/city/medieval/windmill_fan.glb",
+   "pack": "medieval",
+   "category": "part",
+   "footprint": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "partOf": "windmill",
+   "bounds": {
+    "min": [
+     -0.501,
+     -0.501,
+     0
+    ],
+    "max": [
+     0.501,
+     0.501,
+     0.105
+    ]
+   },
+   "tris": 360,
+   "bytes": 6892
+  },
+  "windmill": {
+   "url": "/assets/city/medieval/windmill.glb",
+   "pack": "medieval",
+   "category": "landmark",
+   "footprint": 1,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "parts": {
+    "windmill_fan": {
+     "pivot": [
+      0,
+      0.957,
+      0.332
+     ]
+    }
+   },
+   "bounds": {
+    "min": [
+     -0.558,
+     0,
+     -0.379
+    ],
+    "max": [
+     0.568,
+     1.379,
+     0.415
+    ]
+   },
+   "tris": 2293,
+   "bytes": 28972
+  },
+  "watermill_wheel": {
+   "url": "/assets/city/medieval/watermill_wheel.glb",
+   "pack": "medieval",
+   "category": "part",
+   "footprint": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "partOf": "watermill",
+   "bounds": {
+    "min": [
+     -0.525,
+     -0.525,
+     -0.21
+    ],
+    "max": [
+     0.525,
+     0.525,
+     0.21
+    ]
+   },
+   "tris": 608,
+   "bytes": 8484
+  },
+  "watermill": {
+   "url": "/assets/city/medieval/watermill.glb",
+   "pack": "medieval",
+   "category": "landmark",
+   "footprint": 1,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "parts": {
+    "watermill_wheel": {
+     "pivot": [
+      0,
+      0.245,
+      -0.055
+     ]
+    }
+   },
+   "bounds": {
+    "min": [
+     -0.499,
+     -0.35,
+     -0.37
+    ],
+    "max": [
+     0.49,
+     1.218,
+     0.866
+    ]
+   },
+   "tris": 1313,
+   "bytes": 17020
+  },
+  "church": {
+   "url": "/assets/city/medieval/church.glb",
+   "pack": "medieval",
+   "category": "landmark",
+   "footprint": 1,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.514,
+     0,
+     -0.56
+    ],
+    "max": [
+     0.514,
+     1.645,
+     0.595
+    ]
+   },
+   "tris": 1601,
+   "bytes": 19504
+  },
+  "market": {
+   "url": "/assets/city/medieval/market.glb",
+   "pack": "medieval",
+   "category": "landmark",
+   "footprint": 1,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.901,
+     -0.006,
+     -0.715
+    ],
+    "max": [
+     0.898,
+     0.976,
+     0.601
+    ]
+   },
+   "tris": 3125,
+   "bytes": 34048
+  },
+  "tower": {
+   "url": "/assets/city/medieval/tower.glb",
+   "pack": "medieval",
+   "category": "landmark",
+   "footprint": 1,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.497,
+     0,
+     -0.573
+    ],
+    "max": [
+     0.497,
+     2.192,
+     0.58
+    ]
+   },
+   "tris": 2138,
+   "bytes": 27864
+  },
+  "well": {
+   "url": "/assets/city/medieval/well.glb",
+   "pack": "medieval",
+   "category": "prop",
+   "footprint": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.315,
+     0,
+     -0.375
+    ],
+    "max": [
+     0.337,
+     0.826,
+     0.375
+    ]
+   },
+   "tris": 726,
+   "bytes": 10844
+  },
+  "building_destroyed": {
+   "url": "/assets/city/medieval/building_destroyed.glb",
+   "pack": "medieval",
+   "category": "rubble",
+   "footprint": 1,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.719,
+     -0.014,
+     -0.713
+    ],
+    "max": [
+     0.82,
+     0.98,
+     0.592
+    ]
+   },
+   "tris": 882,
+   "bytes": 15340
+  },
+  "scaffolding": {
+   "url": "/assets/city/medieval/scaffolding.glb",
+   "pack": "medieval",
+   "category": "construction",
+   "footprint": 1,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.928,
+     -0.003,
+     -1.087
+    ],
+    "max": [
+     0.972,
+     1.296,
+     1.022
+    ]
+   },
+   "tris": 2672,
+   "bytes": 33900
+  },
+  "flag_red": {
+   "url": "/assets/city/medieval/flag_red.glb",
+   "pack": "medieval",
+   "category": "prop",
+   "footprint": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.027,
+     0,
+     -0.242
+    ],
+    "max": [
+     0.028,
+     0.277,
+     0.022
+    ]
+   },
+   "tris": 48,
+   "bytes": 2536
+  },
+  "flag_blue": {
+   "url": "/assets/city/medieval/flag_blue.glb",
+   "pack": "medieval",
+   "category": "prop",
+   "footprint": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.027,
+     0,
+     -0.242
+    ],
+    "max": [
+     0.028,
+     0.277,
+     0.022
+    ]
+   },
+   "tris": 48,
+   "bytes": 2536
+  },
+  "crate_A_big": {
+   "url": "/assets/city/medieval/crate_A_big.glb",
+   "pack": "medieval",
+   "category": "prop",
+   "footprint": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.105,
+     0,
+     -0.105
+    ],
+    "max": [
+     0.105,
+     0.21,
+     0.105
+    ]
+   },
+   "tris": 132,
+   "bytes": 3340
+  },
+  "crate_B_small": {
+   "url": "/assets/city/medieval/crate_B_small.glb",
+   "pack": "medieval",
+   "category": "prop",
+   "footprint": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.07,
+     0,
+     -0.07
+    ],
+    "max": [
+     0.07,
+     0.14,
+     0.07
+    ]
+   },
+   "tris": 132,
+   "bytes": 3344
+  },
+  "barrel": {
+   "url": "/assets/city/medieval/barrel.glb",
+   "pack": "medieval",
+   "category": "prop",
+   "footprint": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.101,
+     0,
+     -0.101
+    ],
+    "max": [
+     0.101,
+     0.212,
+     0.101
+    ]
+   },
+   "tris": 240,
+   "bytes": 4544
+  },
+  "tent": {
+   "url": "/assets/city/medieval/tent.glb",
+   "pack": "medieval",
+   "category": "prop",
+   "footprint": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.258,
+     0,
+     -0.258
+    ],
+    "max": [
+     0.258,
+     0.516,
+     0.258
+    ]
+   },
+   "tris": 86,
+   "bytes": 2944
+  },
+  "resource_lumber": {
+   "url": "/assets/city/medieval/resource_lumber.glb",
+   "pack": "medieval",
+   "category": "prop",
+   "footprint": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.345,
+     0,
+     -0.164
+    ],
+    "max": [
+     0.341,
+     0.21,
+     0.167
+    ]
+   },
+   "tris": 220,
+   "bytes": 3844
+  },
+  "resource_stone": {
+   "url": "/assets/city/medieval/resource_stone.glb",
+   "pack": "medieval",
+   "category": "prop",
+   "footprint": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.211,
+     0,
+     -0.177
+    ],
+    "max": [
+     0.211,
+     0.28,
+     0.181
+    ]
+   },
+   "tris": 220,
+   "bytes": 3816
+  },
+  "wheelbarrow": {
+   "url": "/assets/city/medieval/wheelbarrow.glb",
+   "pack": "medieval",
+   "category": "prop",
+   "footprint": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.119,
+     0,
+     -0.213
+    ],
+    "max": [
+     0.119,
+     0.188,
+     0.293
+    ]
+   },
+   "tris": 396,
+   "bytes": 6380
+  },
+  "pallet": {
+   "url": "/assets/city/medieval/pallet.glb",
+   "pack": "medieval",
+   "category": "prop",
+   "footprint": 0,
+   "scale": 1,
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "bounds": {
+    "min": [
+     -0.15,
+     0,
+     -0.15
+    ],
+    "max": [
+     0.15,
+     0.08,
+     0.15
+    ]
+   },
+   "tris": 72,
+   "bytes": 2700
+  }
+ },
+ "totalBytes": 940945
+}
