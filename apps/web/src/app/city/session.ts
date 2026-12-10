@@ -176,6 +176,8 @@ export class CitySession {
   save(reason: "manual" | "autosave" | "quit"): Promise<SaveOutcome | null> {
     if (this.saving) return this.saving;
     this.patch({ saveStatus: { state: "saving", at: Date.now(), detail: reason === "autosave" ? "Autosaving…" : "Saving…" } });
+    // Snapshot the numbers now: by the time serialize() resolves another city may own the overlay store.
+    const hud = this.ownState()?.hud ?? null;
     const run = async (): Promise<SaveOutcome | null> => {
       let state: string;
       try {
@@ -184,7 +186,6 @@ export class CitySession {
         this.patch({ saveStatus: { state: "error", at: Date.now(), detail: e instanceof Error ? e.message : "save failed" } });
         return null;
       }
-      const hud = cityPlayStore.getState().hud;
       const day = hud?.day ?? 1;
       const outcome = await saveCity(
         {
@@ -223,8 +224,8 @@ export class CitySession {
     if (this.quitting || this.disposed) return;
     this.quitting = true;
     this.handle.in.emit("pause");
+    const ps = this.ownState() ?? cityPlayStore.getState();
     const outcome = await this.save("quit");
-    const ps = cityPlayStore.getState();
     const t = ps.telemetry ?? emptyTelemetry(this.play.cityId, this.play.spec);
     const hud = ps.hud;
     const approvals = Object.values(t.councilApproval);
@@ -324,6 +325,12 @@ export class CitySession {
     if (this.disposed) return;
     if (cityPlayStore.getState().sessionId !== this.play.sessionId) return;
     cityPlayStore.getState().patch(p);
+  }
+
+  /** The overlay store, if it still belongs to this session. */
+  private ownState() {
+    const st = cityPlayStore.getState();
+    return st.sessionId === this.play.sessionId ? st : null;
   }
 
   private telemetry(): CityTelemetry {
