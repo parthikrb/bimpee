@@ -10,6 +10,9 @@ importers:
 
   apps/web:
     dependencies:
+      '@bimpee/engine3d':
+        specifier: workspace:*
+        version: link:../../packages/engine3d
       '@bimpee/shared':
         specifier: workspace:*
         version: link:../../packages/shared
@@ -132,6 +135,25 @@ importers:
       wrangler:
         specifier: ^4.147.0
         version: 4.147.0(@cloudflare/workers-types@5.20261005.1)(@types/node@22.20.5)
+
+  packages/engine3d:
+    dependencies:
+      postprocessing:
+        specifier: ^6.39.5
+        version: 6.39.5(three@0.186.1)
+      three:
+        specifier: ^0.186.1
+        version: 0.186.1
+    devDependencies:
+      '@types/three':
+        specifier: ^0.186.0
+        version: 0.186.0
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+      vitest:
+        specifier: ^5.0.3
+        version: 5.0.3(@types/node@22.20.5)(jsdom@27.4.0)(vite@8.3.2(@types/node@22.20.5)(esbuild@0.28.1)(jiti@2.7.0))
 
   packages/shared:
     dependencies:
